@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette lifted directly from the design -->
+    <color name="app_bg">#0A090F</color>
+    <color name="brand_blue">#64B5F6</color>
+    <color name="brand_yellow">#FFD54F</color>
+    <color name="ic_launcher_bg">#0A090F</color>
+</resources>
