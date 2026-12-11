@@ -1,0 +1,920 @@
+4 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      </button>
+      <button class="page-icon-btn" id="editorToggleCheckboxesBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      </button>
+      <button class="page-icon-btn" id="editorAddChecklistLineBtn" type="button" style="display:none;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+    </div>
+    <span class="editor-edited-stamp" id="editorEditedStamp">Edited just now</span>
+    <button class="page-icon-btn" id="editorThreeDotsBtn" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <input type="file" id="editorFileInput" accept="image/*" style="display:none;">
+</div>
+
+<!-- Search Sheet -->
+<div class="slide-page" id="searchSheet">
+  <div class="search-sheet-header">
+    <button class="page-icon-btn" id="closeSearchSheetBtn" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div class="sheet-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64B5F6" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      <input class="sheet-input" id="sheetSearchInput" type="search" placeholder="Search notes, labels...">
+    </div>
+  </div>
+  <div class="search-sheet-body" id="searchSheetBody"></div>
+</div>
+
+<!-- Editor More Drawer -->
+<div class="sheet-backdrop" id="editorMoreDrawerBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-menu-list">
+      <button class="drawer-menu-row" id="edMenuReminder" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span>Reminder</span>
+      </button>
+      <button class="drawer-menu-row" id="edMenuFind" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg><span>Find in note</span>
+      </button>
+      <button class="drawer-menu-row" id="edMenuCopyText" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/><path d="M13 15l2 2 4-4"/></svg><span>Copy text</span>
+      </button>
+      <button class="drawer-menu-row" id="edMenuCopy" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Make a copy</span>
+      </button>
+      <button class="drawer-menu-row" id="edMenuSend" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Send</span>
+      </button>
+      <button class="drawer-menu-row" id="edMenuLabels" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/></svg><span>Labels</span>
+      </button>
+      <button class="drawer-menu-row danger" id="edMenuDelete" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg><span>Delete</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Drawer -->
+<div class="sheet-backdrop delete-clean-scrim" id="deleteDrawerBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-title">Delete note</div>
+    <div class="drawer-sub">Move selected note to Trash.</div>
+    <div class="frameless-search-loader" id="deleteLoaderContainer">
+      <svg class="loader-engine-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle class="eng-lens" cx="18" cy="18" r="10" pathLength="100"/><line class="eng-handle" x1="25.5" y1="25.5" x2="36" y2="36" pathLength="100"/><line class="eng-plus-v" x1="18" y1="13" x2="18" y2="23" pathLength="100"/><line class="eng-plus-h" x1="13" y1="18" x2="23" y2="18" pathLength="100"/>
+      </svg>
+    </div>
+    <div class="drawer-btn-row" id="deleteDrawerActions">
+      <button class="drawer-btn neutral" id="cancelDeleteDrawerBtn" type="button">Cancel</button>
+      <button class="drawer-btn danger" id="confirmDeleteDrawerBtn" type="button">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Trash Drawer -->
+<div class="sheet-backdrop" id="trashActionDrawerBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-title">Trash Note</div>
+    <div class="drawer-sub">Restore this note or delete it permanently.</div>
+    <div class="frameless-search-loader" id="trashLoaderContainer">
+      <svg class="loader-engine-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle class="eng-lens" cx="18" cy="18" r="10" pathLength="100"/><line class="eng-handle" x1="25.5" y1="25.5" x2="36" y2="36" pathLength="100"/><line class="eng-plus-v" x1="18" y1="13" x2="18" y2="23" pathLength="100"/><line class="eng-plus-h" x1="13" y1="18" x2="23" y2="18" pathLength="100"/>
+      </svg>
+    </div>
+    <div class="drawer-btn-row" id="trashDrawerActions">
+      <button class="drawer-btn restore" id="trashRestoreBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Restore</span>
+      </button>
+      <button class="drawer-btn danger" id="trashPermanentDeleteBtn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg><span>Delete</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     REMINDER PICKER - Drum Scroll Time Picker
+══════════════════════════════════════════════════════ -->
+<div class="sheet-backdrop" id="reminderPickerBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-title">Set Reminder</div>
+
+    <!-- Date row with animated chevron -->
+    <div class="rem-select-row" id="openDateRadioBtn">
+      <div>
+        <div class="rem-select-label">Date</div>
+        <div class="rem-select-value" id="remDateDisplay">Today</div>
+      </div>
+      <div class="rem-chevron" id="dateChevron">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <!-- Date radio panel -->
+    <div class="drum-picker-panel" id="datePanelWrap">
+      <div class="glass-radio-list" id="dateRadioList"></div>
+    </div>
+
+    <!-- Time row with animated chevron -->
+    <div class="rem-select-row" id="openTimeRadioBtn">
+      <div>
+        <div class="rem-select-label">Time</div>
+        <div class="rem-select-value" id="remTimeDisplay">08:00</div>
+      </div>
+      <div class="rem-chevron" id="timeChevron">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <!-- Drum scroll time picker -->
+    <div class="drum-picker-panel" id="timePanelWrap">
+      <div class="drum-picker-wrap" id="drumPickerWrap">
+        <div class="drum-center-line"></div>
+        <div class="drum-col" id="drumHourCol"></div>
+        <div class="drum-col-sep"></div>
+        <div class="drum-col" id="drumMinCol"></div>
+        <div class="drum-col-sep"></div>
+        <div class="drum-ampm-col drum-col" id="drumAmPmCol"></div>
+      </div>
+    </div>
+
+    <!-- Repeat row -->
+    <div class="rem-select-row" id="openRepeatRadioBtn">
+      <div>
+        <div class="rem-select-label">Repeat</div>
+        <div class="rem-select-value" id="remRepeatDisplay">Does not repeat</div>
+      </div>
+      <div class="rem-chevron" id="repeatChevron">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+
+    <div class="drum-picker-panel" id="repeatPanelWrap">
+      <div class="glass-radio-list" id="repeatRadioList"></div>
+    </div>
+
+    <div class="drawer-btn-row">
+      <button class="rem-cancel" id="remCancelBtn" type="button">Cancel</button>
+      <button class="rem-save" id="remSaveBtn" type="button">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Radio Drawer (generic) -->
+<div class="sheet-backdrop" id="glassRadioBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-title" id="glassRadioTitle">Select</div>
+    <div class="glass-radio-list" id="glassRadioList"></div>
+    <div class="drawer-btn-row">
+      <button class="rem-cancel" id="closeGlassRadioBtn" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Dictionary Drawer -->
+<div class="sheet-backdrop" id="dictionaryDrawerBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div class="drawer-title" id="dictResultWord">Dictionary</div>
+      <button class="drawer-btn neutral" id="dictPronounceAudioBtn" type="button">🔊 Pronounce</button>
+    </div>
+    <div class="frameless-search-loader" id="dictSearchLoader">
+      <svg class="loader-engine-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle class="eng-lens" cx="18" cy="18" r="10" pathLength="100"/><line class="eng-handle" x1="25.5" y1="25.5" x2="36" y2="36" pathLength="100"/><line class="eng-plus-v" x1="18" y1="13" x2="18" y2="23" pathLength="100"/><line class="eng-plus-h" x1="13" y1="18" x2="23" y2="18" pathLength="100"/>
+      </svg>
+    </div>
+    <div class="dict-meaning-reveal" id="dictMeaningCard">
+      <div id="dictPhoneticLine" style="font-size:12.5px;font-weight:700;color:#FFD54F;"></div>
+      <div id="dictDefinitionLine" style="font-size:14.5px;line-height:1.55;color:#F8FAFC;overflow-wrap:anywhere;"></div>
+      <div id="dictExampleLine" style="font-size:13px;font-style:italic;color:rgba(255,255,255,0.72);overflow-wrap:anywhere;"></div>
+    </div>
+    <div class="drawer-btn-row">
+      <button class="rem-save" id="closeDictionaryDrawerBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Palette Drawer -->
+<div class="sheet-backdrop" id="paletteBackdrop">
+  <div class="bottom-drawer">
+    <div class="drawer-grab-handle"></div>
+    <div class="drawer-title">Card Color &amp; Background</div>
+    <div class="swatch-row">
+      <button class="swatch-btn" data-color="" style="background:#191B20;" title="Default"></button>
+      <button class="swatch-btn" data-color="amber-card" style="background:#6C4408;" title="Amber"></button>
+      <button class="swatch-btn" data-color="blue-card" style="background:#143752;" title="Blue"></button>
+      <button class="swatch-btn" data-color="teal-card" style="background:#123C38;" title="Teal"></button>
+      <button class="swatch-btn" data-color="purple-card" style="background:#2E1C47;" title="Purple"></button>
+    </div>
+    <div class="bg-title">Backgrounds</div>
+    <div class="bg-track" id="noteBgTrack"></div>
+    <div class="drawer-btn-row">
+      <button class="drawer-btn neutral" id="paletteDoneBtn" type="button">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="slowmo-top-toast" id="topStatusToast">Deleted</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   SWIPEABLE DRAWER SYSTEM
+   All drawers can be swiped down to dismiss. Backdrop tap does nothing
+   (must swipe or use action buttons). Handle drag starts swipe.
+══════════════════════════════════════════════════════════════════ */
+function makeDrawerSwipeable(backdropEl) {
+  const drawer = backdropEl.querySelector('.bottom-drawer');
+  if (!drawer) return;
+  let startY = 0, currentY = 0, dragging = false;
+  const THRESHOLD = 90;
+
+  function closeIt() {
+    backdropEl.classList.remove('open');
+    drawer.style.transform = '';
+    drawer.style.transition = '';
+  }
+
+  drawer.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.drawer-grab-handle');
+    if (!handle) return;
+    startY = e.clientY;
+    currentY = 0;
+    dragging = true;
+    drawer.style.transition = 'none';
+    drawer.setPointerCapture(e.pointerId);
+  });
+
+  drawer.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    currentY = Math.max(0, e.clientY - startY);
+    drawer.style.transform = `translate3d(0,${currentY}px,0)`;
+    backdropEl.style.opacity = String(1 - Math.min(0.8, currentY / 300));
+  });
+
+  drawer.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    drawer.style.transition = 'transform 0.34s cubic-bezier(0.22,1,0.36,1)';
+    backdropEl.style.opacity = '';
+    if (currentY > THRESHOLD) {
+      drawer.style.transform = 'translate3d(0,100%,0)';
+      setTimeout(() => {
+        backdropEl.classList.remove('open');
+        drawer.style.transform = '';
+        drawer.style.transition = '';
+      }, 340);
+    } else {
+      drawer.style.transform = '';
+    }
+  });
+
+  drawer.addEventListener('pointercancel', () => {
+    dragging = false;
+    drawer.style.transform = '';
+    drawer.style.transition = '';
+    backdropEl.style.opacity = '';
+  });
+}
+
+// Apply to all drawers
+document.querySelectorAll('.sheet-backdrop').forEach(makeDrawerSwipeable);
+
+/* ══════════════════════════════════════════════════════════════════
+   DRUM SCROLL PICKER
+══════════════════════════════════════════════════════════════════ */
+function buildDrumCol(col, items, initialIndex) {
+  col.innerHTML = '';
+  const pad1 = document.createElement('div');
+  pad1.className = 'drum-padding';
+  col.appendChild(pad1);
+  items.forEach((val, i) => {
+    const el = document.createElement('div');
+    el.className = 'drum-item';
+    el.textContent = val;
+    el.dataset.idx = i;
+    col.appendChild(el);
+  });
+  const pad2 = document.createElement('div');
+  pad2.className = 'drum-padding';
+  col.appendChild(pad2);
+
+  requestAnimationFrame(() => {
+    col.scrollTop = initialIndex * 44;
+    updateDrumHighlight(col);
+  });
+}
+
+function updateDrumHighlight(col) {
+  const scrollTop = col.scrollTop;
+  const centerIdx = Math.round(scrollTop / 44);
+  col.querySelectorAll('.drum-item').forEach((el, i) => {
+    const diff = Math.abs(i - centerIdx);
+    el.classList.toggle('selected', diff === 0);
+    el.classList.toggle('near', diff === 1);
+  });
+}
+
+function getDrumValue(col) {
+  const idx = Math.round(col.scrollTop / 44);
+  const items = col.querySelectorAll('.drum-item');
+  return items[idx] ? items[idx].textContent : '';
+}
+
+function initDrumCol(col, items, initialIndex) {
+  buildDrumCol(col, items, initialIndex);
+  col.addEventListener('scroll', () => updateDrumHighlight(col), { passive: true });
+  col.addEventListener('scrollend', () => {
+    // snap to nearest
+    const idx = Math.round(col.scrollTop / 44);
+    col.scrollTo({ top: idx * 44, behavior: 'smooth' });
+    updateDrumHighlight(col);
+  });
+}
+
+// Build hour, minute, ampm drums
+const hours = Array.from({length:12}, (_,i) => String(i+1).padStart(2,'0'));
+const minutes = Array.from({length:60}, (_,i) => String(i).padStart(2,'0'));
+const amPmItems = ['AM','PM'];
+
+const drumHourCol = document.getElementById('drumHourCol');
+const drumMinCol = document.getElementById('drumMinCol');
+const drumAmPmCol = document.getElementById('drumAmPmCol');
+
+initDrumCol(drumHourCol, hours, 7); // default 8 AM
+initDrumCol(drumMinCol, minutes, 0);
+initDrumCol(drumAmPmCol, amPmItems, 0);
+
+function getDrumTimeString() {
+  const h = getDrumValue(drumHourCol) || '08';
+  const m = getDrumValue(drumMinCol) || '00';
+  const ap = getDrumValue(drumAmPmCol) || 'AM';
+  return `${h}:${m} ${ap}`;
+}
+
+function syncTimeDisplay() {
+  document.getElementById('remTimeDisplay').textContent = getDrumTimeString();
+}
+
+[drumHourCol, drumMinCol, drumAmPmCol].forEach(col => {
+  col.addEventListener('scroll', syncTimeDisplay, {passive:true});
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   ANIMATED ACCORDION ROWS (Date / Time / Repeat)
+══════════════════════════════════════════════════════════════════ */
+function buildRadioInPanel(listEl, options, currentVal, onChoose) {
+  listEl.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `glass-radio-option ${opt === currentVal ? 'selected' : ''}`;
+    btn.innerHTML = `<span>${escapeHtml(opt)}</span><span class="glass-radio-circle"></span>`;
+    btn.addEventListener('click', () => {
+      listEl.querySelectorAll('.glass-radio-option').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      onChoose(opt);
+    });
+    listEl.appendChild(btn);
+  });
+}
+
+let dateOpen = false, timeOpen = false, repeatOpen = false;
+
+function toggleAccordion(panel, chevron, isOpen, setter) {
+  const newState = !isOpen;
+  setter(newState);
+  if (newState) panel.classList.add('open');
+  else panel.classList.remove('open');
+  chevron.classList.toggle('open', newState);
+}
+
+const datePanel = document.getElementById('datePanelWrap');
+const timePanel = document.getElementById('timePanelWrap');
+const repeatPanel = document.getElementById('repeatPanelWrap');
+const dateChevron = document.getElementById('dateChevron');
+const timeChevron = document.getElementById('timeChevron');
+const repeatChevron = document.getElementById('repeatChevron');
+const dateRadioList = document.getElementById('dateRadioList');
+const repeatRadioList = document.getElementById('repeatRadioList');
+
+const dateOptions = ['Today', 'Tomorrow', 'This Weekend', 'Next Week', 'In 2 Weeks', 'Next Month'];
+const repeatOptions = ['Does not repeat', 'Daily', 'Weekly', 'Monthly', 'Yearly'];
+
+buildRadioInPanel(dateRadioList, dateOptions, 'Today', val => {
+  document.getElementById('remDateDisplay').textContent = val;
+});
+buildRadioInPanel(repeatRadioList, repeatOptions, 'Does not repeat', val => {
+  document.getElementById('remRepeatDisplay').textContent = val;
+});
+
+document.getElementById('openDateRadioBtn').addEventListener('click', () => {
+  if (timeOpen) { timePanel.classList.remove('open'); timeChevron.classList.remove('open'); timeOpen = false; }
+  if (repeatOpen) { repeatPanel.classList.remove('open'); repeatChevron.classList.remove('open'); repeatOpen = false; }
+  toggleAccordion(datePanel, dateChevron, dateOpen, v => dateOpen = v);
+});
+document.getElementById('openTimeRadioBtn').addEventListener('click', () => {
+  if (dateOpen) { datePanel.classList.remove('open'); dateChevron.classList.remove('open'); dateOpen = false; }
+  if (repeatOpen) { repeatPanel.classList.remove('open'); repeatChevron.classList.remove('open'); repeatOpen = false; }
+  toggleAccordion(timePanel, timeChevron, timeOpen, v => timeOpen = v);
+});
+document.getElementById('openRepeatRadioBtn').addEventListener('click', () => {
+  if (dateOpen) { datePanel.classList.remove('open'); dateChevron.classList.remove('open'); dateOpen = false; }
+  if (timeOpen) { timePanel.classList.remove('open'); timeChevron.classList.remove('open'); timeOpen = false; }
+  toggleAccordion(repeatPanel, repeatChevron, repeatOpen, v => repeatOpen = v);
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   SPLASH
+══════════════════════════════════════════════════════════════════ */
+const SPLASH_DURATION = 2600;
+let splashTimer = null;
+
+function triggerSplashExit() {
+  const splash = document.getElementById('splashAll');
+  if (!splash || splash.classList.contains('exit')) return;
+  splash.classList.add('exit');
+  setTimeout(() => { splash.style.display = 'none'; }, 850);
+}
+
+function startSplashFromTop() {
+  clearTimeout(splashTimer);
+  const oldSplash = document.getElementById('splashAll');
+  const freshSplash = oldSplash.cloneNode(true);
+  oldSplash.parentNode.replaceChild(freshSplash, oldSplash);
+  freshSplash.style.display = 'flex';
+  freshSplash.style.transition = 'none';
+  freshSplash.style.transform = 'translate3d(0,-100%,0)';
+  freshSplash.classList.remove('exit');
+  void freshSplash.offsetHeight;
+  freshSplash.style.transition = 'transform 0.75s cubic-bezier(0.22,1,0.36,1)';
+  freshSplash.style.transform = 'translate3d(0,0,0)';
+  splashTimer = setTimeout(triggerSplashExit, SPLASH_DURATION);
+}
+
+splashTimer = setTimeout(triggerSplashExit, SPLASH_DURATION);
+document.addEventListener('click', (e) => { if (e.target.closest('#splashAll')) triggerSplashExit(); });
+
+/* ══════════════════════════════════════════════════════════════════
+   CARRY BUBBLE CONTROLLER
+══════════════════════════════════════════════════════════════════ */
+function createLiquidGlassCarryController({container, bubble, items, onSelect}) {
+  let activeIdx = 0, currentX = 4, currentW = 60, targetX = 4, targetW = 60;
+  let isDragging = false, didDrag = false, dragStartX = 0, bubbleStartX = 4, rafId = null;
+
+  function measureItem(idx) {
+    const el = items[idx];
+    if (!el) return {x:4,w:60};
+    const pad = 2;
+    const maxRight = Math.max(pad, container.clientWidth - pad);
+    const rawX = Math.max(pad, el.offsetLeft - pad);
+    const maxW = Math.max(24, maxRight - rawX);
+    const w = Math.min(el.offsetWidth + pad*2, maxW);
+    return {x:rawX,w};
+  }
+
+  function markCarried(idx) { items.forEach((btn,i) => btn.classList.toggle('carried', i===idx)); }
+
+  function applyBubble() {
+    const minX = 4, maxX = Math.max(minX, container.clientWidth - currentW - 4);
+    currentX = Math.max(minX, Math.min(maxX, currentX));
+    bubble.style.width = `${currentW.toFixed(1)}px`;
+    bubble.style.transform = `translate3d(${currentX.toFixed(2)}px,0,0)`;
+  }
+
+  function setActive(idx, animate=true) {
+    activeIdx = Math.max(0, Math.min(items.length-1, idx));
+    items.forEach((btn,i) => { btn.classList.toggle('active', i===activeIdx); btn.classList.remove('carried'); });
+    const m = measureItem(activeIdx);
+    targetX = m.x; targetW = m.w;
+    if (!animate) { currentX = targetX; currentW = targetW; applyBubble(); }
+    else startSpring();
+  }
+
+  function startSpring() {
+    if (rafId) return;
+    const step = () => {
+      if (!isDragging) { currentX += (targetX-currentX)*0.34; currentW += (targetW-currentW)*0.34; }
+      applyBubble();
+      if (!isDragging && Math.abs(targetX-currentX)<0.35 && Math.abs(targetW-currentW)<0.35) {
+        currentX=targetX; currentW=targetW; applyBubble(); rafId=null; return;
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+  }
+
+  items.forEach((btn,idx) => {
+    btn.addEventListener('click', () => {
+      if (didDrag) { didDrag=false; return; }
+      setActive(idx,true);
+      if (onSelect) onSelect(btn,idx);
+    });
+  });
+
+  container.addEventListener('pointerdown', e => {
+    const btn = e.target.closest('[data-seg],[data-tab]');
+    if (!btn) return;
+    isDragging=true; didDrag=false; dragStartX=e.clientX; bubbleStartX=currentX;
+    container.setPointerCapture(e.pointerId);
+    startSpring();
+  });
+
+  container.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragStartX;
+    if (Math.abs(dx)>6) didDrag=true;
+    if (!didDrag) return;
+    const minX=4, maxX=Math.max(minX, container.clientWidth-currentW-4);
+    currentX = Math.max(minX, Math.min(maxX, bubbleStartX+dx));
+    const center = currentX + currentW/2;
+    let nearest=activeIdx, minDist=Infinity;
+    items.forEach((el,i) => { const d=Math.abs(center-(el.offsetLeft+el.offsetWidth/2)); if(d<minDist){minDist=d;nearest=i;} });
+    markCarried(nearest);
+  });
+
+  function endDrag(e) {
+    if (!isDragging) return;
+    isDragging=false;
+    const moved = Math.abs(e.clientX-dragStartX);
+    let chosenIdx = activeIdx;
+    if (moved<6) {
+      const btn = e.target.closest('[data-seg],[data-tab]');
+      if (btn) chosenIdx=items.indexOf(btn);
+    } else {
+      const center=currentX+currentW/2; let minDist=Infinity;
+      items.forEach((el,i)=>{ const d=Math.abs(center-(el.offsetLeft+el.offsetWidth/2)); if(d<minDist){minDist=d;chosenIdx=i;} });
+    }
+    setActive(chosenIdx,true);
+    if (didDrag && onSelect) onSelect(items[chosenIdx],chosenIdx);
+  }
+
+  container.addEventListener('pointerup', endDrag);
+  container.addEventListener('pointercancel', endDrag);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>setActive(activeIdx,false));
+  window.addEventListener('resize', ()=>setActive(activeIdx,false));
+  requestAnimationFrame(()=>setActive(0,false));
+  return {setActive};
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LANDING
+══════════════════════════════════════════════════════════════════ */
+const slidesEl = document.getElementById('slides');
+const dots = document.querySelectorAll('.dot');
+const landingFooter = document.getElementById('landingFooter');
+const actionBtn = document.getElementById('actionBtn');
+const actionBtnLabel = document.getElementById('actionBtnLabel');
+let currentSlideIdx = 0;
+let launchTimer = null;
+
+const topCapsule = document.getElementById('topGlassCapsule');
+const topBubble = document.getElementById('topCarryBubble');
+const topSegTabs = Array.from(topCapsule.querySelectorAll('.seg-tab'));
+
+const topCarryCtrl = createLiquidGlassCarryController({
+  container: topCapsule, bubble: topBubble, items: topSegTabs,
+  onSelect: (btn) => {
+    const mode = btn.dataset.seg;
+    if (mode==='skip') { slidesEl.scrollTo({left:(dots.length-1)*slidesEl.clientWidth,behavior:'smooth'}); }
+    else if (mode==='replay') {
+      clearTimeout(launchTimer);
+      landingFooter.classList.remove('compressed');
+      document.getElementById('landing').classList.remove('app-entered');
+      slidesEl.scrollTo({left:0,behavior:'instant'});
+      startSplashFromTop();
+      setTimeout(()=>topCarryCtrl.setActive(0,true),400);
+    }
+  }
+});
+
+function updateSlideUI(idx) {
+  currentSlideIdx = idx;
+  dots.forEach((d,i)=>d.classList.toggle('active',i===idx));
+  const isLast = idx>=dots.length-1;
+  actionBtnLabel.textContent = isLast ? 'Get Started' : 'Next';
+  actionBtn.classList.toggle('get-started',isLast);
+}
+
+slidesEl.addEventListener('scroll',()=>{
+  const idx = Math.round(slidesEl.scrollLeft/slidesEl.clientWidth);
+  if (idx!==currentSlideIdx) updateSlideUI(idx);
+},{passive:true});
+
+dots.forEach(dot=>{
+  dot.addEventListener('click',()=>{
+    slidesEl.scrollTo({left:Number(dot.dataset.idx)*slidesEl.clientWidth,behavior:'smooth'});
+  });
+});
+
+actionBtn.addEventListener('click',()=>{
+  if (currentSlideIdx<dots.length-1) {
+    slidesEl.scrollTo({left:(currentSlideIdx+1)*slidesEl.clientWidth,behavior:'smooth'});
+    return;
+  }
+  landingFooter.classList.add('compressed');
+  clearTimeout(launchTimer);
+  launchTimer = setTimeout(()=>{
+    bottomCarryCtrl.setActive(0,false);
+    document.getElementById('landing').classList.add('app-entered');
+  },900);
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   PROFILE
+══════════════════════════════════════════════════════════════════ */
+const PROFILE_KEY = 'search_keep_profile_v1';
+let userProfile = JSON.parse(localStorage.getItem(PROFILE_KEY)||'null')||{name:'Emmanuel',username:'@xspeen',photo:''};
+
+const profileAvatarBtn = document.getElementById('profileAvatarBtn');
+const topProfileBackdrop = document.getElementById('topProfileBackdrop');
+
+function renderProfileAvatar() {
+  if (userProfile.photo) {
+    profileAvatarBtn.innerHTML = `<img src="${userProfile.photo}" alt="${escapeHtml(userProfile.name)}">`;
+  } else {
+    const initials = (userProfile.name||'EM').trim().split(/\s+/).map(p=>p[0]).join('').slice(0,2).toUpperCase();
+    profileAvatarBtn.innerHTML = `<span>${escapeHtml(initials||'EM')}</span>`;
+  }
+}
+
+profileAvatarBtn.addEventListener('click',()=>{
+  document.getElementById('profNameInput').value = userProfile.name||'';
+  document.getElementById('profUsernameInput').value = userProfile.username||'';
+  document.getElementById('profPhotoUrlInput').value = userProfile.photo&&!userProfile.photo.startsWith('data:') ? userProfile.photo : '';
+  topProfileBackdrop.classList.add('open');
+});
+
+document.getElementById('profCloseBtn').addEventListener('click',()=>topProfileBackdrop.classList.remove('open'));
+document.getElementById('profPhotoFileInput').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0]; if(!file) return;
+  const r=new FileReader(); r.onload=()=>{ userProfile.photo=r.result; document.getElementById('profPhotoUrlInput').value='[Uploaded]'; renderProfileAvatar(); }; r.readAsDataURL(file);
+});
+document.getElementById('profSaveBtn').addEventListener('click',()=>{
+  userProfile.name=document.getElementById('profNameInput').value.trim()||'Emmanuel';
+  const h=document.getElementById('profUsernameInput').value.trim()||'@xspeen';
+  userProfile.username=h.startsWith('@')?h:`@${h}`;
+  const pu=document.getElementById('profPhotoUrlInput').value.trim();
+  if(pu&&pu!=='[Uploaded]') userProfile.photo=pu;
+  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(userProfile));}catch(_){}
+  renderProfileAvatar(); topProfileBackdrop.classList.remove('open'); showSlowMoTopToast('Profile updated','blue');
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════════════════════════════ */
+let topToastTimer=null;
+function showSlowMoTopToast(msg,variant='red'){
+  const toast=document.getElementById('topStatusToast');
+  toast.textContent=msg;
+  toast.className=`slowmo-top-toast ${variant==='blue'?'blue-toast':'red-toast'}`;
+  clearTimeout(topToastTimer);
+  void toast.offsetWidth;
+  toast.classList.add('show');
+  topToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+function runSearchEngineDelay(loaderEl,durationMs,onComplete){
+  loaderEl.classList.add('active');
+  setTimeout(()=>{loaderEl.classList.remove('active');if(onComplete)onComplete();},durationMs);
+}
+function escapeHtml(str){return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+const textAreaPtr=document.getElementById('textAreaPtr');
+const workspaceScroll=document.getElementById('workspaceScroll');
+let isPullRefreshing=false, ptrStartY=0;
+
+function triggerTextAreaPullRefresh(){
+  if(isPullRefreshing) return;
+  isPullRefreshing=true;
+  textAreaPtr.classList.add('open','animating');
+  setTimeout(()=>{textAreaPtr.classList.remove('animating','open');isPullRefreshing=false;renderWorkspace();},1500);
+}
+
+workspaceScroll.addEventListener('touchstart',e=>{
+  if(workspaceScroll.scrollTop<=0&&!isPullRefreshing) ptrStartY=e.touches[0].clientY; else ptrStartY=0;
+},{passive:true});
+workspaceScroll.addEventListener('touchend',e=>{
+  if(ptrStartY>0&&workspaceScroll.scrollTop<=0&&!isPullRefreshing){
+    if(e.changedTouches[0].clientY-ptrStartY>65) triggerTextAreaPullRefresh();
+  }
+  ptrStartY=0;
+},{passive:true});
+
+/* ══════════════════════════════════════════════════════════════════
+   NOTES + LABELS STATE
+   EMPTY by default — no demo data
+══════════════════════════════════════════════════════════════════ */
+const STORAGE_KEY = 'search_keep_notes_v1';
+const LABELS_STORAGE_KEY = 'search_keep_labels_v1';
+
+function loadNotes(){
+  try{const s=localStorage.getItem(STORAGE_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)) return p;}}catch(_){}
+  return []; // EMPTY — no demo notes
+}
+
+function loadLabels(){
+  try{const s=localStorage.getItem(LABELS_STORAGE_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length) return p;}}catch(_){}
+  return []; // EMPTY — no demo labels
+}
+
+let notesData=loadNotes();
+let labelsList=loadLabels();
+let selectedLabelFilter='__ALL__';
+let renamingFromLabel='';
+
+function persistNotes(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(notesData));}catch(_){}}
+function persistLabels(){try{localStorage.setItem(LABELS_STORAGE_KEY,JSON.stringify(labelsList));}catch(_){}}
+function syncLabelsWithNotes(){notesData.forEach(n=>{if(n.label&&!labelsList.includes(n.label)) labelsList.push(n.label);});persistLabels();}
+syncLabelsWithNotes();
+
+let activeWorkspaceTab='home', singleColumnMode=false, reversedSort=false;
+const selectedNoteIds=new Set();
+let activeTrashNoteId=null, reminderTargetNoteId=null, colorTargetNoteId=null, pendingDeleteIds=[];
+
+const appTopHeader=document.getElementById('appTopHeader');
+const topPillGlowLabel=document.getElementById('topPillGlowLabel');
+const selectedCountLabel=document.getElementById('selectedCountLabel');
+const workspaceContainer=document.getElementById('workspaceContainer');
+const selMorePopover=document.getElementById('selMorePopover');
+
+const TOP_BAR_TAB_LABELS={home:'Search Keep',labels:'Labels',reminders:'Reminders',trash:'Trash'};
+
+function syncTopPillBarForTab(){
+  topPillGlowLabel.textContent=TOP_BAR_TAB_LABELS[activeWorkspaceTab]||'Search Keep';
+  document.querySelectorAll('.tab-icon-variant').forEach(el=>{
+    const isCurrent=el.dataset.iconTab===activeWorkspaceTab;
+    el.classList.toggle('active',isCurrent);
+  });
+}
+
+function closeMorePopover(){selMorePopover.classList.remove('open');}
+function updateSelectionHeader(){
+  const count=selectedNoteIds.size;
+  if(count>0){selectedCountLabel.textContent=String(count);appTopHeader.classList.add('selecting');}
+  else{closeMorePopover();appTopHeader.classList.remove('selecting');}
+}
+function clearSelection(){selectedNoteIds.clear();closeMorePopover();updateSelectionHeader();renderWorkspace();}
+function toggleNoteSelection(id){if(selectedNoteIds.has(id))selectedNoteIds.delete(id);else selectedNoteIds.add(id);updateSelectionHeader();renderWorkspace();}
+
+document.getElementById('clearSelectionBtn').addEventListener('click',clearSelection);
+document.getElementById('selPinBtn').addEventListener('click',()=>{
+  notesData.forEach(n=>{if(selectedNoteIds.has(n.id)) n.pinned=!n.pinned;});
+  persistNotes();clearSelection();
+});
+
+/* Reminder picker buttons */
+document.getElementById('remCancelBtn').addEventListener('click',()=>{
+  document.getElementById('reminderPickerBackdrop').classList.remove('open');
+  reminderTargetNoteId=null;
+});
+document.getElementById('remSaveBtn').addEventListener('click',()=>{
+  const dVal=document.getElementById('remDateDisplay').textContent;
+  const tVal=getDrumTimeString();
+  const rep=document.getElementById('remRepeatDisplay').textContent;
+  const rm=computeReminder(dVal,tVal,rep);
+  if(reminderTargetNoteId===-999){editorReminderText=rm.text;editorRemAt=rm.at;editorRemRepeat=rm.rep;renderEditorMetaChips();}
+  else{notesData.forEach(n=>{if(n.id===reminderTargetNoteId||selectedNoteIds.has(n.id)){n.reminder=rm.text;n.remAt=rm.at;n.remRepeat=rm.rep;n.remFired=false;n.editedAt='just now';}});persistNotes();clearSelection();}
+  document.getElementById('reminderPickerBackdrop').classList.remove('open');
+  reminderTargetNoteId=null;ensureNotifyPermission();showPop('Reminder set · '+rm.text,'bell');
+});
+
+document.getElementById('selRemindBtn').addEventListener('click',()=>{
+  const firstId=Array.from(selectedNoteIds)[0];if(!firstId) return;
+  reminderTargetNoteId=firstId;
+  document.getElementById('reminderPickerBackdrop').classList.add('open');
+});
+
+/* Color palette */
+const paletteBackdrop=document.getElementById('paletteBackdrop');
+let paletteForEditor=false;
+
+function openColorDrawerForNote(noteId){paletteForEditor=false;colorTargetNoteId=noteId;paletteBackdrop.classList.add('open');}
+document.getElementById('selColorBtn').addEventListener('click',()=>{paletteForEditor=false;colorTargetNoteId=null;paletteBackdrop.classList.add('open');});
+document.getElementById('paletteDoneBtn').addEventListener('click',()=>{paletteBackdrop.classList.remove('open');if(!paletteForEditor&&!colorTargetNoteId) clearSelection();colorTargetNoteId=null;});
+paletteBackdrop.querySelectorAll('.swatch-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const cls=btn.dataset.color;
+    if(paletteForEditor){editorColorClass=cls;editorBg='';syncFullEditorBackground();}
+    else if(colorTargetNoteId){const t=notesData.find(n=>n.id===colorTargetNoteId);if(t){t.colorClass=cls;t.bgTheme='';t.editedAt='just now';}persistNotes();renderWorkspace();}
+    else{notesData.forEach(n=>{if(selectedNoteIds.has(n.id)){n.colorClass=cls;n.bgTheme='';}});persistNotes();clearSelection();}
+    colorTargetNoteId=null;paletteBackdrop.classList.remove('open');
+  });
+});
+
+/* Label page */
+const labelPage=document.getElementById('labelPage');
+const labelPageInput=document.getElementById('labelPageInput');
+let labelForEditor=false, labelRenameMode=false;
+
+function openLabelPageFor(noteId,isEditor=false,renameExistingLabel=''){
+  labelForEditor=isEditor;labelRenameMode=!!renameExistingLabel;renamingFromLabel=renameExistingLabel||'';
+  if(renameExistingLabel) labelPageInput.value=renameExistingLabel;
+  else if(isEditor) labelPageInput.value=editorLabelText||'';
+  else{const t=notesData.find(n=>n.id===noteId);labelPageInput.value=t&&t.label?t.label:'';}
+  labelPage.classList.add('open');
+  setTimeout(()=>labelPageInput.focus(),160);
+}
+
+function applyLabelFromPage(){
+  const val=labelPageInput.value.trim();
+  if(labelRenameMode){
+    if(val&&renamingFromLabel){
+      labelsList=labelsList.map(l=>l===renamingFromLabel?val:l);labelsList=[...new Set(labelsList)];
+      notesData.forEach(n=>{if(n.label===renamingFromLabel) n.label=val;});
+      if(selectedLabelFilter===renamingFromLabel) selectedLabelFilter=val;
+      persistLabels();persistNotes();renderWorkspace();showSlowMoTopToast('Label updated','blue');
+    }
+    labelRenameMode=false;renamingFromLabel='';labelPage.classList.remove('open');return;
+  }
+  if(val&&!labelsList.includes(val)){labelsList.push(val);persistLabels();}
+  if(labelForEditor){editorLabelText=val;renderEditorMetaChips();}
+  else{notesData.forEach(n=>{if(selectedNoteIds.has(n.id)) n.label=val;});persistNotes();clearSelection();}
+  labelPage.classList.remove('open');
+}
+
+document.getElementById('selLabelPageBtn').addEventListener('click',()=>{const id=Array.from(selectedNoteIds)[0]||null;openLabelPageFor(id,false,'');});
+document.getElementById('labelPageBackBtn').addEventListener('click',()=>{labelRenameMode=false;renamingFromLabel='';labelPage.classList.remove('open');});
+document.getElementById('labelPageSaveBtn').addEventListener('click',applyLabelFromPage);
+document.getElementById('labelPageInput').addEventListener('keydown',e=>{if(e.key==='Enter') applyLabelFromPage();});
+
+document.getElementById('selMoreDotsBtn').addEventListener('click',e=>{e.stopPropagation();selMorePopover.classList.toggle('open');});
+
+function copyNotesByIds(ids){
+  const targets=notesData.filter(n=>ids.includes(n.id));
+  targets.forEach(orig=>{notesData.unshift({...orig,id:Date.now()+Math.floor(Math.random()*999),checklist:orig.checklist?orig.checklist.map(c=>({...c})):undefined,link:orig.link?{...orig.link}:undefined,editedAt:'just now'});});
+  persistNotes();showCopyToast('Note copied');
+}
+function sendNotesByIds(ids){
+  const text=notesData.filter(n=>ids.includes(n.id)).map(n=>`${n.title?n.title+'\n':''}${n.body||n.code||''}`).join('\n\n').trim();
+  if(navigator.clipboard&&text) navigator.clipboard.writeText(text).catch(()=>{});
+  if(navigator.share&&text) navigator.share({title:'Search Keep Note',text}).catch(()=>{});
+  showCopyToast('Copied & ready to send');
+}
+
+document.getElementById('menuMakeCopyBtn').addEventListener('click',()=>{closeMorePopover();copyNotesByIds(Array.from(selectedNoteIds));clearSelection();});
+document.getElementById('menuSendBtn').addEventListener('click',()=>{closeMorePopover();sendNotesByIds(Array.from(selectedNoteIds));clearSelection();});
+
+/* Delete */
+const deleteDrawerBackdrop=document.getElementById('deleteDrawerBackdrop');
+const deleteLoaderContainer=document.getElementById('deleteLoaderContainer');
+const deleteDrawerActions=document.getElementById('deleteDrawerActions');
+
+function openDeleteConfirmationFor(ids,closeEditorAfter=false){
+  pendingDeleteIds=[...ids];
+  deleteLoaderContainer.classList.remove('active');deleteDrawerActions.style.display='flex';
+  deleteDrawerBackdrop.dataset.closeEditor=closeEditorAfter?'1':'0';
+  deleteDrawerBackdrop.classList.add('open');
+}
+document.getElementById('menuDeleteBtn').addEventListener('click',()=>{closeMorePopover();openDeleteConfirmationFor(Array.from(selectedNoteIds),false);});
+document.getElementById('cancelDeleteDrawerBtn').addEventListener('click',()=>deleteDrawerBackdrop.classList.remove('open'));
+document.getElementById('confirmDeleteDrawerBtn').addEventListener('click',()=>{
+  deleteDrawerActions.style.display='none';
+  runSearchEngineDelay(deleteLoaderContainer,2000,()=>{
+    notesData.forEach(n=>{if(pendingDeleteIds.includes(n.id)) n.trashed=true;});
+    persistNotes();deleteDrawerBackdrop.classList.remove('open');
+    if(deleteDrawerBackdrop.dataset.closeEditor==='1'){fullEditorPage.classList.remove('open');editingNoteId=null;}
+    pendingDeleteIds=[];clearSelection();showSlowMoTopToast('Deleted','red');
+  });
+});
+
+/* Trash */
+const trashActionDrawerBackdrop=document.getElementById('trashActionDrawerBackdrop');
+const trashLoaderContainer=document.getElementById('trashLoaderContainer');
+const trashDrawerActions=document.getElementById('trashDrawerActions');
+function openTrashActionDrawer(noteId){activeTrashNoteId=noteId;trashLoaderContainer.classList.remove('active');trashDrawerActions.style.display='flex';trashActionDrawerBackdrop.classList.add('open');}
+document.getElementById('trashRestoreBtn').addEventListener('click',()=>{
+  trashDrawerActions.style.display='none';
+  runSearchEngineDelay(trashLoaderContainer,2000,()=>{
+    const idx=notesData.findIndex(n=>n.id===activeTrashNoteId);if(idx!==-1) notesData[idx].trashed=false;
+    persistNotes();activeTrashNoteId=null;trashActionDrawerBackdrop.classList.remove('open');renderWorkspace();showSlowMoTopToast('Restored','blue');
+  });
+});
+document.getElementById('trashPermanentDeleteBtn').addEventListener('click',()=>{
+  trashDrawerActions.style.display='none';
+  runSearchEngineDelay(trashLoaderContainer,2000,()=>{
+    const idx=notesData.findIndex(n=>n.id===activeTrashNoteId);if(idx!==-1) notesData.splice(idx,1);
+    persistNotes();activeTrashNoteId=null;trashActionDrawerBackdrop.classList.remove('open');showSlowMoTopToast('Deleted','red');
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════════
+   WORKSPACE RENDERER
+══════════════════════════════════════════════════════════════════ */
+const SVG_TICK_ICON=`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+function renderNoteCardHTML(note){
+  const isSelected=selectedNoteIds.has(note.id);
+  const checklistHTML=note.checklist&&note.checklist.length?`<div class="note-checklist">${note.checklist.map((item,idx)=>`<div class="chk-row ${item.done?'done':''}" data-chk-idx="${idx}"><span class="chk-box">${item.done?SVG_TICK_ICON:''}</span><span>${escapeHtml(item.text)}</span></div>`).join('')}</div>`:'';
+  return `<article class="note-card ${note.colorClass||''} ${noteBgClass(note)} ${isSelected?'selected':''}" data-id="${note.id}" data-trashed="${note.trashed?'1':'0'}">${noteBgLayer(note)}
+    ${note.imageUrl?`<img class="note-image-preview" src="${note.imageUrl}" alt="Note">`:``}
+    ${note.title?`<h3 class="note-title">${escapeHtml(note.title)}</h3>`:''}
+    ${note.body?`<p class="note-bo
