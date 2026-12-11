@@ -1,0 +1,582 @@
+:14px;font-weight:800;letter-spacing:0.3px;color:#fff;opacity:0;pointer-events:none;transition:opacity 0.28s ease, transform 0.34s cubic-bezier(0.22,1,0.36,1);}
+.slowmo-top-toast.show{opacity:1;transform:translate3d(-50%,0,0) scale(1);}
+.slowmo-top-toast.red-toast{background:rgba(185,28,28,0.94);border:1px solid rgba(254,202,202,0.55);}
+.slowmo-top-toast.blue-toast{background:rgba(29,78,216,0.94);border:1px solid rgba(191,219,254,0.65);}
+.swatch-row{display:flex;gap:12px;padding:8px 0;flex-wrap:wrap}
+.swatch-btn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,0.42);cursor:pointer;transition:transform 0.16s ease;}
+.swatch-btn:active{transform:scale(0.88)}
+
+/* ═════ THEMES ═════ */
+.top-search-pill{gap:6px;padding:0 8px 0 12px}
+.top-search-pill .pill-icon-btn{width:32px;height:32px}
+.theme-bg{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .5s ease;background:#121316}
+body.theme-active .theme-bg{opacity:1}
+.theme-bg svg{position:absolute;inset:0;width:100%;height:100%;display:block;animation:themeFade .6s ease both}
+@keyframes themeFade{from{opacity:0}to{opacity:1}}
+body.theme-art .theme-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.22),rgba(0,0,0,.04) 40%,rgba(0,0,0,.24))}
+body.theme-active .app-workspace,body.theme-active .app-top-header{background:transparent}
+body.theme-art .note-card{background:rgba(0,0,0,.26)}
+body.theme-art .top-search-pill{background:rgba(0,0,0,.28)}
+
+/* light themes -> dark text */
+body.theme-light .top-search-pill{background:rgba(255,255,255,.5);border-color:rgba(0,0,0,.12)}
+body.theme-light .pill-glass-glow-text{background:linear-gradient(110deg,#1e293b 0%,#1e293b 36%,var(--theme-accent) 45%,#0f172a 50%,#1e293b 64%,#1e293b 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
+body.theme-light .pill-icon-btn{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.12);color:#1e293b}
+body.theme-light .floating-tab-bar{background:rgba(255,255,255,.62);border-color:rgba(0,0,0,.12)}
+body.theme-light .nav-tab-btn{color:rgba(30,41,59,.62)}
+body.theme-light .nav-tab-btn.active,body.theme-light .nav-tab-btn.carried{color:#0f172a}
+body.theme-light .nav-carry-bubble{background:rgba(255,255,255,.85);border-color:rgba(0,0,0,.1)}
+body.theme-light .section-heading{color:rgba(30,41,59,.65)}
+body.theme-light .note-card{background:rgba(255,255,255,.58);border-color:rgba(0,0,0,.1)}
+body.theme-light .note-card.amber-card{background:rgba(255,213,79,.5)}
+body.theme-light .note-card.blue-card{background:rgba(100,181,246,.45)}
+body.theme-light .note-card.teal-card{background:rgba(94,234,212,.4)}
+body.theme-light .note-card.purple-card{background:rgba(192,132,252,.35)}
+body.theme-light .note-title{color:#0f172a}
+body.theme-light .note-body,body.theme-light .note-code,body.theme-light .chk-row{color:#334155}
+body.theme-light .chk-row.done{color:rgba(51,65,85,.5)}
+body.theme-light .chk-box{border-color:rgba(30,41,59,.55)}
+body.theme-light .note-chip{background:rgba(0,0,0,.07);border-color:rgba(0,0,0,.1);color:#1e293b}
+body.theme-light .note-chip.reminder-badge{background:rgba(30,100,180,.16);color:#0c4a6e}
+body.theme-light .label-create-row{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.12)}
+body.theme-light .label-create-input{color:#1e293b}
+body.theme-light .label-create-input::placeholder{color:rgba(30,41,59,.45)}
+body.theme-light .label-filter-chip{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.12);color:#1e293b}
+body.theme-light .label-filter-chip.active{background:rgba(255,255,255,.95);border-color:var(--theme-accent)}
+body.theme-light .workspace-scroll div[style*="color:rgba(255,255,255"]{color:rgba(30,41,59,.6)!important}
+
+/* theme sheet */
+.theme-sheet{position:fixed;left:0;right:0;bottom:0;z-index:185;background:rgba(14,15,22,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid rgba(255,255,255,.26);border-radius:28px 28px 0 0;padding:10px 0 max(24px,env(safe-area-inset-bottom));transform:translate3d(0,100%,0);transition:transform .38s cubic-bezier(.22,1,.36,1);will-change:transform}
+.theme-sheet.open{transform:translate3d(0,0,0)}
+.theme-sheet-head{padding:4px 20px 14px;touch-action:none;cursor:grab}
+.theme-sheet-grab{width:40px;height:4px;border-radius:100px;background:rgba(255,255,255,.4);margin:0 auto 12px}
+.theme-sheet-row{display:flex;align-items:center;justify-content:space-between}
+.theme-sheet-title{font-size:16px;font-weight:800;color:#fff}
+.theme-sheet-done{padding:7px 16px;border-radius:100px;background:rgba(168,213,250,.95);border:none;color:#082F49;font-family:'Outfit',sans-serif;font-size:13px;font-weight:800;cursor:pointer}
+.theme-track{display:flex;gap:12px;overflow-x:auto;padding:2px 20px 6px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.theme-track::-webkit-scrollbar{display:none}
+.theme-card{flex:0 0 98px;height:176px;border-radius:20px;overflow:hidden;position:relative;scroll-snap-align:center;cursor:pointer;border:2.5px solid rgba(255,255,255,.18);transition:transform .18s ease,border-color .2s ease}
+.theme-card:active{transform:scale(.95)}
+.theme-card.active-theme{border-color:#fff;box-shadow:0 0 0 2px rgba(100,181,246,.7)}
+.theme-card svg,.theme-card .tc-plain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.theme-card .tc-plain{background:linear-gradient(160deg,#1c1f27,#0a090f)}
+.theme-card-name{position:absolute;left:0;right:0;bottom:0;padding:22px 6px 8px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent);font-size:11px;font-weight:800;color:#fff;text-align:center}
+.theme-card-tick{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#fff;color:#082F49;display:none;align-items:center;justify-content:center}
+.theme-card.active-theme .theme-card-tick{display:flex}
+/* ═════ PER-NOTE ILLUSTRATED BACKGROUNDS ═════ */
+.bottom-drawer{touch-action:auto!important}
+.drawer-grab-handle{touch-action:none;position:relative}
+.drawer-grab-handle::before{content:'';position:absolute;inset:-16px -60px}
+.bg-title{font-size:12px;font-weight:800;letter-spacing:.5px;color:rgba(255,255,255,.6);text-transform:uppercase;margin:2px 0 -4px}
+.bg-track{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.bg-track::-webkit-scrollbar{display:none}
+.bg-card{flex:0 0 78px;height:128px;border-radius:16px;overflow:hidden;position:relative;border:2.5px solid rgba(255,255,255,.2);cursor:pointer;scroll-snap-align:center}
+.bg-card svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bg-card.active-bg{border-color:#fff;box-shadow:0 0 0 2px #64B5F6}
+.bg-card.bg-none{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);font-size:12px;font-weight:800;color:#fff}
+.bg-name{position:absolute;left:0;right:0;bottom:0;padding:16px 4px 6px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);font-size:10px;font-weight:800;color:#fff;text-align:center}
+
+.note-card.has-bg{background:transparent!important;overflow:hidden;border-color:rgba(255,255,255,.28)}
+.note-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.note-bg svg{width:100%;height:100%;display:block}
+.note-card.has-bg.bg-art .note-bg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.34)}
+.note-card.has-bg.bg-light .note-bg::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.26)}
+.note-card.has-bg>:not(.note-bg){position:relative;z-index:1}
+.note-card.bg-light{border-color:rgba(0,0,0,.12)}
+.note-card.bg-light .note-title{color:#0f172a}
+.note-card.bg-light .note-body,.note-card.bg-light .note-code,.note-card.bg-light .chk-row{color:#1e293b}
+.note-card.bg-light .chk-box{border-color:rgba(30,41,59,.6)}
+.note-card.bg-light .note-chip{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.12);color:#1e293b}
+.note-card.bg-light .note-chip.reminder-badge{background:rgba(30,100,180,.18);color:#0c4a6e}
+
+.editor-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.editor-bg svg{width:100%;height:100%;display:block}
+#fullEditorPage .slide-page-top,#fullEditorPage .full-editor-body,#fullEditorPage .find-in-note-bar{position:relative;z-index:1}
+#fullEditorPage.bg-art .editor-bg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.32)}
+#fullEditorPage.bg-light .editor-bg::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.22)}
+#fullEditorPage.bg-light .editor-title-input,#fullEditorPage.bg-light .editor-note-textarea,#fullEditorPage.bg-light .editor-chk-item input[type=text]{color:#0f172a}
+#fullEditorPage.bg-light .editor-title-input::placeholder,#fullEditorPage.bg-light .editor-note-textarea::placeholder{color:rgba(30,41,59,.45)}
+#fullEditorPage.bg-light .page-icon-btn{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.14);color:#1e293b}
+#fullEditorPage.bg-light #editorSaveDoneBtn{background:rgba(30,100,180,.9)!important;color:#fff!important}
+#fullEditorPage.bg-light .full-editor-bottombar{background:rgba(255,255,255,.66);border-top-color:rgba(0,0,0,.12)}
+#fullEditorPage.bg-light .editor-edited-stamp{color:rgba(30,41,59,.65)}
+#fullEditorPage.bg-light .editor-chk-item{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.12)}
+#fullEditorPage.bg-light .note-chip{background:rgba(0,0,0,.08);border-color:rgba(0,0,0,.12);color:#1e293b}
+#fullEditorPage .full-editor-bottombar{z-index:3}
+#fullEditorPage .dict-float-chip{z-index:4}
+/* ===== v6 ===== */
+:root{--kb:0px;--ui-accent:#64B5F6;--note-font:'Outfit',sans-serif;--note-size:13px;--card-radius:18px}
+.note-card{border-radius:var(--card-radius)}
+.note-body,.note-code,.note-title{font-family:var(--note-font)}
+.note-body,.note-code{font-size:var(--note-size)}
+.editor-title-input,.editor-note-textarea{font-family:var(--note-font)}
+.corner-plus-btn{background:color-mix(in srgb,var(--ui-accent) 55%,#0b1e33)}
+.nav-carry-bubble{background:color-mix(in srgb,var(--ui-accent) 32%,transparent)}
+body.card-solid .note-card:not(.has-bg){background:#1f232c}
+body.card-outline .note-card:not(.has-bg){background:transparent;border:2px solid color-mix(in srgb,var(--ui-accent) 70%,#fff)}
+.swatch-row{flex-wrap:nowrap;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.swatch-row::-webkit-scrollbar{display:none}
+.swatch-btn{flex:0 0 auto;width:38px;height:38px}
+.bg-track,.st-track{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 80%,transparent 100%)}
+.bg-track::-webkit-scrollbar,.st-track::-webkit-scrollbar{display:none}
+.bg-track{padding:10px calc(50% - 39px) 14px}
+.bg-card,.st-card{will-change:transform,opacity;scroll-snap-align:center}
+.st-track{padding:20px calc(50% - 56px) 24px}
+.st-card{flex:0 0 112px;height:196px;border-radius:24px;overflow:hidden;position:relative;border:2.5px solid rgba(255,255,255,.22);cursor:pointer}
+.st-card svg,.st-card .tc-plain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.st-card .tc-plain{background:linear-gradient(160deg,#1c1f27,#0a090f)}
+.st-card.active-theme{border-color:#fff;box-shadow:0 0 0 3px var(--ui-accent),0 14px 30px rgba(0,0,0,.45)}
+.st-name{position:absolute;left:0;right:0;bottom:0;padding:24px 6px 9px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);font-size:12px;font-weight:800;color:#fff;text-align:center}
+.st-cap{text-align:center;font-size:20px;font-weight:800;color:#fff;margin-top:2px}
+.st-sub{text-align:center;font-size:12px;color:rgba(255,255,255,.55);margin-bottom:2px}
+
+.studio{position:fixed;left:0;right:0;bottom:0;z-index:185;max-height:80vh;display:flex;flex-direction:column;background:rgba(14,15,22,.95);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border-top:1px solid rgba(255,255,255,.28);border-radius:30px 30px 0 0;transform:translate3d(0,106%,0);transition:transform .42s cubic-bezier(.22,1,.36,1);will-change:transform}
+.studio.open{transform:translate3d(0,0,0)}
+.st-head{padding:10px 18px 10px;touch-action:none;cursor:grab}
+.st-grab{width:42px;height:4px;border-radius:100px;background:rgba(255,255,255,.4);margin:0 auto 12px}
+.st-row{display:flex;align-items:center;gap:10px}
+.st-tabs{position:relative;flex:1;display:flex;padding:4px;border-radius:100px;background:rgba(255,255,255,.08)}
+.st-tabs button{position:relative;z-index:1;flex:1;height:34px;border:none;background:transparent;color:rgba(255,255,255,.68);font:700 13px 'Outfit',sans-serif;border-radius:100px;cursor:pointer}
+.st-tabs button.on{color:#fff}
+.st-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:100px;background:linear-gradient(145deg,rgba(100,181,246,.42),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.4);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.st-done{padding:9px 16px;border-radius:100px;background:rgba(168,213,250,.95);border:none;color:#082F49;font:800 13px 'Outfit',sans-serif;cursor:pointer}
+.st-body{overflow-y:auto;flex:1;padding-bottom:max(24px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.st-panel{display:none}
+.st-panel.on{display:block;animation:stIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes stIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.st-sec{padding:6px 18px 14px}
+.st-sec-t{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px}
+.st-chip{padding:8px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:700 13px 'Outfit',sans-serif;cursor:pointer}
+.st-chip.on{background:color-mix(in srgb,var(--ui-accent) 40%,transparent);border-color:var(--ui-accent)}
+.st-sws{display:flex;flex-wrap:wrap;gap:10px}
+.st-sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.4);cursor:pointer}
+.st-sw.on{box-shadow:0 0 0 3px #fff}
+.st-range{display:flex;align-items:center;gap:12px;color:#fff;font-size:13px;font-weight:700}
+.st-range input{flex:1;accent-color:var(--ui-accent)}
+.st-tog{display:flex;align-items:center;justify-content:space-between;padding:10px 0;color:#fff;font-size:14px;font-weight:600}
+.st-tog input{display:none}
+.st-tog i{width:46px;height:26px;border-radius:100px;background:rgba(255,255,255,.2);position:relative;transition:background .25s}
+.st-tog i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.st-tog input:checked+i{background:var(--ui-accent)}
+.st-tog input:checked+i::after{transform:translateX(20px)}
+.st-in{width:100%;height:42px;border-radius:14px;padding:0 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);color:#fff;font:600 14px 'Outfit',sans-serif;outline:none}
+
+.fmt-strip{position:fixed;left:0;right:0;bottom:calc(var(--kb) + 68px);z-index:3;display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.fmt-strip::-webkit-scrollbar{display:none}
+.fmt-btn{flex:0 0 auto;min-width:40px;height:40px;padding:0 10px;border-radius:13px;background:rgba(20,22,30,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 14px 'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fmt-btn.on{background:var(--ui-accent);color:#06202f}
+.fmt-count{flex:0 0 auto;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.7);padding:0 6px;white-space:nowrap}
+#fullEditorPage .full-editor-bottombar{bottom:var(--kb)!important}
+.full-editor-body{padding-bottom:calc(170px + var(--kb))!important}
+.bottom-drawer{margin-bottom:var(--kb)}
+#fullEditorPage.bg-light .fmt-btn{background:rgba(255,255,255,.75);color:#1e293b;border-color:rgba(0,0,0,.14)}
+#fullEditorPage.bg-light .fmt-btn.on{background:#1d6bd8;color:#fff}
+#fullEditorPage.bg-light .fmt-count{color:rgba(30,41,59,.7)}
+
+.mascot{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 46px);left:var(--mx,70px);width:62px;z-index:60;touch-action:none;cursor:grab;user-select:none;display:none}
+.mascot.on{display:block}
+.m-swing{transform-origin:50% 0;animation:mSwing 3.4s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.3))}
+.mascot.kick .m-swing{animation:mKick 2.2s cubic-bezier(.2,.7,.3,1)}
+@keyframes mSwing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+@keyframes mKick{0%{transform:rotate(40deg)}20%{transform:rotate(-32deg)}40%{transform:rotate(23deg)}60%{transform:rotate(-14deg)}80%{transform:rotate(7deg)}100%{transform:rotate(6deg)}}
+.m-swing svg{width:100%;display:block;overflow:visible}
+.m-eye{animation:mBlink 4.5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.m-bubble{position:absolute;top:60px;left:54px;white-space:nowrap;padding:6px 11px;border-radius:14px;background:#fff;color:#111827;font:700 12px 'Outfit',sans-serif;opacity:0;transform:translateY(-6px) scale(.8);transition:.25s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.m-bubble.left{left:auto;right:54px}
+.m-bubble.show{opacity:1;transform:none}
+
+.pop-toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));z-index:220;transform:translate3d(-50%,-90px,0) scale(.85);display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:100px;background:rgba(18,22,34,.94);border:1px solid rgba(255,255,255,.3);color:#fff;font:700 14px 'Outfit',sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);animation:popIn .5s cubic-bezier(.2,1.2,.3,1) forwards,popOut .35s ease 2.1s forwards;max-width:90vw}
+@keyframes popIn{to{transform:translate3d(-50%,0,0) scale(1)}}
+@keyframes popOut{to{transform:translate3d(-50%,-90px,0) scale(.9);opacity:0}}
+.pop-toast .pt-ic{width:30px;height:30px;border-radius:50%;background:var(--ui-accent);display:flex;align-items:center;justify-content:center;color:#06202f}
+.pt-icon{width:20px;height:20px;overflow:visible}
+.pt-back,.pt-front{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:ptDraw .5s ease .2s forwards}
+.pt-front{animation-delay:.35s}
+.pt-check{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:ptDraw .35s ease .7s forwards}
+@keyframes ptDraw{to{stroke-dashoffset:0}}
+.pt-bell{animation:ring .9s ease .25s 2;transform-origin:50% 8%}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}40%{transform:rotate(-14deg)}60%{transform:rotate(9deg)}80%{transform:rotate(-6deg)}}
+
+.alarm{position:fixed;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:230;display:flex;align-items:center;gap:12px;padding:12px;border-radius:22px;background:linear-gradient(135deg,rgba(30,64,120,.96),rgba(20,24,48,.96));border:1px solid rgba(147,197,253,.5);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translate3d(0,-140%,0);transition:transform .5s cubic-bezier(.2,1.1,.3,1)}
+.alarm.in{transform:none}
+.al-bell{width:44px;height:44px;border-radius:50%;background:#facc15;color:#422006;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.al-bell svg{animation:ring .8s ease infinite;transform-origin:50% 8%}
+.al-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.al-txt b{font-size:14px}.al-txt span{font-size:13px;color:rgba(255,255,255,.8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alarm button{border:none;border-radius:100px;padding:9px 13px;font:800 12.5px 'Outfit',sans-serif;cursor:pointer}
+.al-snz{background:rgba(255,255,255,.16);color:#fff}.al-ok{background:#fff;color:#0b1e33}
+body.has-mascot .workspace-scroll{padding-top:80px}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div class="splash-all" id="splashAll">
+  <div class="logo-wrap">
+    <div class="icon-wrap">
+      <div class="note-svg">
+        <svg viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#64B5F6"/><stop offset="50%" stop-color="#E8E0FF"/><stop offset="100%" stop-color="#FFD54F"/></linearGradient>
+            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1A3A5C" stop-opacity="0.9"/><stop offset="100%" stop-color="#0D1F3C" stop-opacity="0.6"/></linearGradient>
+            <linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#64B5F6"/><stop offset="100%" stop-color="#FFD54F"/></linearGradient>
+          </defs>
+          <path class="draw-stroke s1" d="M10 8 H46 L58 20 V56 Q58 60 54 60 H14 Q10 60 10 56 V12 Q10 8 10 8 Z"/>
+          <path class="fold-fill" d="M46 8 L58 20 L46 20 Z"/>
+          <path class="draw-stroke s2" d="M46 8 L46 20 L58 20"/>
+          <line class="draw-stroke s2" x1="18" y1="32" x2="50" y2="32"/>
+          <line class="draw-stroke s3" x1="18" y1="40" x2="50" y2="40"/>
+          <line class="draw-stroke s4" x1="18" y1="48" x2="38" y2="48"/>
+          <circle class="s-circle" cx="50" cy="50" r="9"/>
+          <line class="s-handle" x1="56.4" y1="56.4" x2="62" y2="62"/>
+          <line class="plus-v" x1="50" y1="46.5" x2="50" y2="53.5"/>
+          <line class="plus-h" x1="46.5" y1="50" x2="53.5" y2="50"/>
+        </svg>
+      </div>
+    </div>
+    <div class="wordmark"><div class="app-name">SEARCH KEEP</div></div>
+  </div>
+  <div class="spinner-wrap">
+    <div class="search-spinner">
+      <svg class="search-draw-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sdGrad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#64B5F6"/><stop offset="100%" stop-color="#A0C8FF"/></linearGradient>
+          <linearGradient id="sdGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#A0C8FF"/><stop offset="100%" stop-color="#FFD54F"/></linearGradient>
+        </defs>
+        <circle class="sd-circle" cx="18" cy="18" r="10"/>
+        <line class="sd-handle" x1="25.5" y1="25.5" x2="36" y2="36"/>
+        <line class="sd-plus-v" x1="18" y1="13.5" x2="18" y2="22.5"/>
+        <line class="sd-plus-h" x1="13.5" y1="18" x2="22.5" y2="18"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div class="landing" id="landing">
+  <div class="landing-header">
+    <div class="brand-mark">
+      <svg viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 8 H46 L58 20 V56 Q58 60 54 60 H14 Q10 60 10 56 V12 Q10 8 10 8 Z" fill="none" stroke="#64B5F6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M46 8 L46 20 L58 20" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="18" y1="32" x2="48" y2="32" stroke="rgba(255,255,255,0.8)" stroke-width="3" stroke-linecap="round"/>
+        <line x1="18" y1="41" x2="36" y2="41" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="9" fill="#0A090F" stroke="#FFD54F" stroke-width="3.6"/>
+        <line x1="56.4" y1="56.4" x2="62" y2="62" stroke="#FFD54F" stroke-width="3.6" stroke-linecap="round"/>
+        <line x1="50" y1="46.5" x2="50" y2="53.5" stroke="#64B5F6" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="46.5" y1="50" x2="53.5" y2="50" stroke="#64B5F6" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-mark-text">SEARCH KEEP</span>
+    </div>
+    <div class="ios-glass-segmented" id="topGlassCapsule">
+      <div class="glass-carry-bubble" id="topCarryBubble"></div>
+      <button class="seg-tab active" data-seg="skip" type="button">Skip</button>
+      <button class="seg-tab" data-seg="replay" type="button">Replay</button>
+    </div>
+  </div>
+  <div class="slides" id="slides">
+    <div class="slide">
+      <div class="slide-fallback" style="background:radial-gradient(circle at 25% 20%, #1F355E 0%, #0E1528 55%, #0A090F 100%);"></div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1400&q=85" alt="Library" loading="eager" decoding="async" onload="this.classList.add('loaded')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h1 class="slide-title">Your library,<br><span class="hl-blue">reimagined</span> for <span class="hl-yellow">search</span></h1>
+        <p class="slide-desc">Find any book, note, or passage in seconds.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-fallback" style="background:radial-gradient(circle at 75% 25%, #3A2918 0%, #19141F 55%, #0A090F 100%);"></div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1400&q=85" alt="Bookshelves" loading="eager" decoding="async" onload="this.classList.add('loaded')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h1 class="slide-title">Search across<br>everything you <span class="hl-yellow">keep</span></h1>
+        <p class="slide-desc">Books, highlights, saved articles, personal notes — all indexed.</p>
+      </div>
+    </div>
+    <div class="slide">
+      <div class="slide-fallback" style="background:radial-gradient(circle at 30% 30%, #193142 0%, #111524 55%, #0A090F 100%);"></div>
+      <img class="slide-img" src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1400&q=85" alt="Reading" loading="eager" decoding="async" onload="this.classList.add('loaded')">
+      <div class="slide-scrim"></div>
+      <div class="slide-content">
+        <h1 class="slide-title">Built for<br><span class="hl-blue">readers</span> who <span class="hl-yellow">remember</span></h1>
+        <p class="slide-desc">No more lost notes or forgotten pages.</p>
+      </div>
+    </div>
+  </div>
+  <div class="landing-footer" id="landingFooter">
+    <div class="dots" id="dots">
+      <div class="dot active" data-idx="0"></div>
+      <div class="dot" data-idx="1"></div>
+      <div class="dot" data-idx="2"></div>
+    </div>
+    <button class="action-btn" id="actionBtn" type="button">
+      <span id="actionBtnLabel">Next</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="dock-engine-loader" id="dockEngineLoader">
+      <svg class="dock-engine-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle class="eng-lens" cx="18" cy="18" r="10" pathLength="100"/>
+        <line class="eng-handle" x1="25.5" y1="25.5" x2="36" y2="36" pathLength="100"/>
+        <line class="eng-plus-v" x1="18" y1="13" x2="18" y2="23" pathLength="100"/>
+        <line class="eng-plus-h" x1="13" y1="18" x2="23" y2="18" pathLength="100"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- APP WORKSPACE -->
+<div class="app-workspace" id="appWorkspace">
+  <header class="app-top-header" id="appTopHeader">
+    <div class="top-search-pill" id="topSearchPill">
+      <div class="pill-brand-icon" id="cornerBrandIcon">
+        <svg class="tab-icon-variant active" data-icon-tab="home" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+          <path class="corner-anim-doc" d="M10 8 H46 L58 20 V56 Q58 60 54 60 H14 Q10 60 10 56 V12 Q10 8 10 8 Z" pathLength="100"/>
+          <path class="corner-anim-fold" d="M46 8 L46 20 L58 20" pathLength="100"/>
+          <circle class="corner-anim-lens" cx="49" cy="49" r="9.5" pathLength="100"/>
+          <line class="corner-anim-handle" x1="56" y1="56" x2="62" y2="62" pathLength="100"/>
+        </svg>
+        <svg class="tab-icon-variant" data-icon-tab="labels" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+          <path class="label-draw-tag" d="M36 10 H56 V30 L28 58 L8 38 Z" pathLength="100"/>
+          <circle class="label-draw-hole" cx="46" cy="20" r="4.5" pathLength="100"/>
+          <line class="label-draw-line" x1="21" y1="38" x2="30" y2="47" pathLength="100"/>
+        </svg>
+        <svg class="tab-icon-variant" data-icon-tab="reminders" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+          <path class="bell-draw-dome" d="M34 12 C22 12 16 21 16 33 C16 43 11 47 11 47 H57 C57 47 52 43 52 33 C52 21 46 12 34 12 Z" pathLength="100"/>
+          <path class="bell-draw-clapper" d="M28 52 A6 6 0 0 0 40 52" pathLength="100"/>
+          <path class="bell-draw-ring-l" d="M8 22 C5 27 5 35 8 40" pathLength="100"/>
+          <path class="bell-draw-ring-r" d="M60 22 C63 27 63 35 60 40" pathLength="100"/>
+        </svg>
+        <svg class="tab-icon-variant" data-icon-tab="trash" viewBox="0 0 68 68" xmlns="http://www.w3.org/2000/svg">
+          <line class="trash-draw-lid" x1="12" y1="18" x2="56" y2="18" pathLength="100"/>
+          <path class="trash-draw-lid" d="M26 18 V12 H42 V18" pathLength="100"/>
+          <path class="trash-draw-body" d="M17 18 L20 56 H48 L51 18" pathLength="100"/>
+          <line class="trash-draw-slat1" x1="29" y1="27" x2="29" y2="47" pathLength="100"/>
+          <line class="trash-draw-slat2" x1="39" y1="27" x2="39" y2="47" pathLength="100"/>
+        </svg>
+      </div>
+      <button class="pill-search-trigger" id="topPillSearchBtn" type="button">
+        <span class="pill-glass-glow-text" id="topPillGlowLabel">Search Keep</span>
+      </button>
+      <button class="pill-icon-btn" id="layoutToggleBtn" type="button" title="Toggle layout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>
+      </button>
+      <button class="pill-icon-btn" id="sortToggleBtn" type="button" title="Sort">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5-6 5 6M7 4v11"/><path d="M17 14l-5 6-5-6M17 20V9"/></svg>
+      </button>
+      <button class="pill-icon-btn" id="themeBtn" type="button" title="Themes">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+      </button>
+      <button class="profile-avatar" id="profileAvatarBtn" type="button">
+        <span id="profileAvatarInitials">EM</span>
+      </button>
+    </div>
+    <div class="selection-action-bar" id="selectionActionBar">
+      <div class="sel-left">
+        <button class="sel-icon-btn" id="clearSelectionBtn" type="button">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <span class="sel-count" id="selectedCountLabel">1</span>
+      </div>
+      <div class="sel-actions">
+        <button class="sel-icon-btn" id="selPinBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4v6l-2 4v2h10v-2l-2-4V4"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="4" x2="16" y2="4"/></svg>
+        </button>
+        <button class="sel-icon-btn" id="selRemindBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </button>
+        <button class="sel-icon-btn" id="selColorBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+        <button class="sel-icon-btn" id="selLabelPageBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/></svg>
+        </button>
+        <button class="sel-icon-btn" id="selMoreDotsBtn" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Profile Drawer -->
+  <div class="top-profile-backdrop" id="topProfileBackdrop">
+    <div class="top-profile-drawer">
+      <div class="drawer-title">Profile &amp; Account</div>
+      <div class="profile-field-box">
+        <label class="profile-field-label" for="profNameInput">Name</label>
+        <input class="profile-glass-input" id="profNameInput" type="text" placeholder="Your name">
+      </div>
+      <div class="profile-field-box">
+        <label class="profile-field-label" for="profUsernameInput">Username</label>
+        <input class="profile-glass-input" id="profUsernameInput" type="text" placeholder="@username">
+      </div>
+      <div class="profile-field-box">
+        <label class="profile-field-label" for="profPhotoUrlInput">Profile Photo URL</label>
+        <input class="profile-glass-input" id="profPhotoUrlInput" type="url" placeholder="https://...">
+        <label class="glass-upload-btn" for="profPhotoFileInput">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Choose Photo</span>
+        </label>
+        <input type="file" id="profPhotoFileInput" accept="image/*" style="display:none;">
+      </div>
+      <div class="drawer-btn-row">
+        <button class="drawer-btn neutral" id="profCloseBtn" type="button">Close</button>
+        <button class="rem-save" id="profSaveBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- More popover -->
+  <div class="sel-more-popover" id="selMorePopover">
+    <button class="sel-more-item" id="menuCopyTextBtn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/><path d="M13 15l2 2 4-4"/></svg>
+      <span>Copy text</span>
+    </button>
+    <button class="sel-more-item" id="menuMakeCopyBtn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      <span>Make a copy</span>
+    </button>
+    <button class="sel-more-item" id="menuSendBtn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      <span>Send</span>
+    </button>
+    <button class="sel-more-item danger" id="menuDeleteBtn" type="button">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
+      <span>Delete</span>
+    </button>
+  </div>
+
+  <main class="workspace-scroll" id="workspaceScroll">
+    <div class="text-area-ptr" id="textAreaPtr" aria-hidden="true">
+      <svg class="ptr-engine-svg" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+        <circle class="ptr-lens" cx="18" cy="18" r="10" pathLength="100"/>
+        <line class="ptr-handle" x1="25.5" y1="25.5" x2="36" y2="36" pathLength="100"/>
+        <line class="ptr-plus-v" x1="18" y1="13" x2="18" y2="23" pathLength="100"/>
+        <line class="ptr-plus-h" x1="13" y1="18" x2="23" y2="18" pathLength="100"/>
+      </svg>
+    </div>
+    <div id="workspaceContainer"></div>
+  </main>
+
+  <div class="speed-dial-scrim" id="speedDialScrim"></div>
+  <div class="elevator-menu" id="elevatorMenu">
+    <button class="elevator-pill" data-create="image" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Image</span>
+    </button>
+    <button class="elevator-pill" data-create="list" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span>List</span>
+    </button>
+    <button class="elevator-pill" data-create="text" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      <span>Text</span>
+    </button>
+  </div>
+
+  <div class="bottom-nav-row">
+    <nav class="floating-tab-bar" id="bottomTabBar">
+      <div class="nav-carry-bubble" id="navCarryBubble"></div>
+      <button class="nav-tab-btn active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+        <span class="nav-tab-label">Home</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="labels" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor"/></svg>
+        <span class="nav-tab-label">Labels</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="reminders" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span class="nav-tab-label">Reminders</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="trash" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
+        <span class="nav-tab-label">Trash</span>
+      </button>
+    </nav>
+    <button class="corner-plus-btn" id="cornerPlusBtn" type="button">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Label Page -->
+<div class="slide-page" id="labelPage">
+  <div class="slide-page-top">
+    <button class="page-icon-btn" id="labelPageBackBtn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <input class="label-page-input" id="labelPageInput" type="text" placeholder="Enter label name" maxlength="28">
+    <button class="label-save-pill" id="labelPageSaveBtn" type="button">Apply</button>
+  </div>
+</div>
+
+<!-- Full Editor -->
+<div class="slide-page" id="fullEditorPage">
+  <div class="editor-bg" id="editorBgLayer"></div>
+  <div class="slide-page-top">
+    <button class="page-icon-btn" id="editorBackSaveBtn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="page-icon-btn" id="editorPinToggleBtn" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4v6l-2 4v2h10v-2l-2-4V4"/><line x1="12" y1="16" x2="12" y2="21"/><line x1="8" y1="4" x2="16" y2="4"/></svg>
+      </button>
+      <button class="page-icon-btn" id="editorRemindBtn" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </button>
+      <button class="page-icon-btn" id="editorSaveDoneBtn" type="button" style="background:rgba(168,213,250,0.92);color:#0B1E33;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="find-in-note-bar" id="findInNoteBar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64B5F6" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+    <input type="text" id="findInNoteInput" placeholder="Type to highlight...">
+    <span class="find-match-count" id="findMatchCount">0 found</span>
+    <button class="page-icon-btn" id="closeFindInNoteBtn" type="button" style="width:28px;height:28px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <button class="dict-float-chip" id="dictFloatChip" type="button">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFD54F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    <span id="dictFloatLabel">Dictionary</span>
+  </button>
+  <div class="full-editor-body">
+    <div class="live-letter-highlight-box" id="liveLetterHighlightBox"></div>
+    <div class="editor-img-preview-wrap" id="editorImgWrap" style="display:none;">
+      <img id="editorImgPreview" src="" alt="Attached image">
+      <button class="remove-img-pill" id="editorRemoveImgBtn" type="button">Remove</button>
+    </div>
+    <div class="upload-icon-container" id="uploadIconContainer" role="button" tabindex="0">
+      <div class="upload-icon-circle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <span style="font-size:14px;font-weight:700;color:#E0F2FE;">Tap to upload image</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.56);">Select a photo</span>
+    </div>
+    <input class="editor-title-input" id="editorTitleInput" type="text" placeholder="Title">
+    <textarea class="editor-note-textarea allow-select" id="editorNoteTextarea" placeholder="Note"></textarea>
+    <div class="editor-checklist-box" id="editorChecklistBox" style="display:none;"></div>
+    <div class="editor-meta-chips" id="editorMetaChips"></div>
+  </div>
+  <div class="fmt-strip" id="fmtStrip">
+    <button class="fmt-btn" data-f="theme" type="button" title="Background"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 011.7-1.7H17c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></svg></button>
+    <button class="fmt-btn" data-f="b" type="button"><b>B</b></button>
+    <button class="fmt-btn" data-f="i" type="button"><i>I</i></button>
+    <button class="fmt-btn" data-f="dec" type="button">A&minus;</button>
+    <button class="fmt-btn" data-f="inc" type="button">A+</button>
+    <button class="fmt-btn" data-f="align" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button>
+    <button class="fmt-btn" data-f="font" type="button">Modern</button>
+    <button class="fmt-btn" data-f="copy" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></button>
+    <button class="fmt-btn" data-f="speak" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg></button>
+    <span class="fmt-count" id="fmtCount">0 words</span>
+  </div>
+  <div class="full-editor-bottombar">
+    <div class="editor-tools-left">
+      <button class="page-icon-btn" id="editorUploadImgBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </button>
+      <button class="page-icon-btn" id="editorPaletteBtn" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.6
