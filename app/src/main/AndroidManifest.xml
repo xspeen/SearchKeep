@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Design uses navigator.vibrate for reminder/tick feedback -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Reminder notifications (runtime permission on Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Only needed on Android 8.x and older for saving backups into public Downloads -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"

@@ -31,6 +31,10 @@ The Kotlin shell is deliberately thin and faithful:
 | "Export backup" (Blob + `<a download>`) | In-page blob fetch → `NativeBridge.saveBlob` → public **Downloads** folder (MediaStore on Android 10+, file API with permission prompt on 8.x and older) |
 | Keyboard lifting toolbars | `adjustResize` + the design's own `visualViewport` logic |
 | Web Share / clipboard | Passed through to the system where the WebView supports it, with the design's own fallbacks |
+| Dictionary "Pronounce" & "Read aloud" (`speechSynthesis`) | WebView has no Web Speech API — a runtime shim forwards utterances to native Android TTS |
+| Reminder notifications (`Notification` API) | WebView has no Web Notifications — a runtime shim maps them to real Android notifications with the `POST_NOTIFICATIONS` runtime permission (requested once, after onboarding) |
+| Full-viewport layout (`viewport-fit=cover`, `env(safe-area-inset-*)`) | Edge-to-edge window + `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES`; on WebViews too old to resolve `env()` the shell letterboxes with the design background instead |
+| Intro shown once | Returning launches go straight from the splash logo into the app (runtime flag, no design change) |
 
 ## Build it yourself
 
