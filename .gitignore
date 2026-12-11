@@ -1,0 +1,13 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+captures/
+.DS_Store
+keystore/*.jks
+*.apk
+*.aab
+
+# the design HTML is assembled from verified parts in design/ (see scripts/assemble_design.sh)
+app/src/main/assets/index.html
