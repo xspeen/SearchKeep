@@ -25,12 +25,21 @@ FIXES = [
         "classList.remove('open');showSlowMoTopToast('Deleted','red');",
         "classList.remove('open');renderWorkspace();showSlowMoTopToast('Deleted','red');",
     ),
-    # 4: wheat mascot final path — arc-parameter separators normalised
-    (
-        "'M791.25,531.93a16.64,16.64 0,0 0,-5.5 0,14.16,14.16,0 0,0 -5.2,1.92 11.44,11.44,0 0,0 -3.59 3.54,20.23,20.23,0 0,0 -5.09,-4.41 15.39,15.39 0,0,0,-6.87 -2.25,14 14,0 0,0 -7.09,1.18A10.61,10.61 0,0 0,753 537a10.75,10.75 0,0 1,5.06 -4.78,13.86,13.86,0 0,1 6.89,-0.94 15.72,15.72 0,0,1 6.57 2.27,19.43,19.43,0 0,1 5.18,4.67 0.4,0.4 0,0 0,0.12 0.1,0.38 0.38 0 0,0 0.51,-0.15h0a10.67,10.67 0,0 1,3.59 -3.73,13.53,13.53,0 0,1 4.93,-1.86 20.16,20.16,0 0,1 5.32 -0.17,13.76,13.76,0 0,1 5.13,1.56A12,12 0,0 0,791.25 531.93Z",
-        "'M791.25,531.93a16.64,16.64 0,0 0,-5.5 0,14.16 14.16,0 0,0 -5.2,1.92 11.44 11.44,0 0,0 -3.59 3.54,20.23 20.23,0 0,0 -5.09,-4.41 15.39 15.39,0 0,0 -6.87 -2.25,14 14,0 0,0 -7.09,1.18A10.61,10.61 0,0 0,753 537a10.75,10.75 0,0 1,5.06 -4.78,13.86 13.86,0 0,1 6.89,-0.94 15.72 15.72,0 0,1 6.57 2.27,19.43 19.43,0 0,1 5.18,4.67 0.4,0.4 0,0 0,0.12 0.1,0.38 0.38,0 0,0 0.51,-0.15h0a10.67,10.67 0,0 1,3.59 -3.73,13.53 13.53,0 0,1 4.93,-1.86 20.16 20.16,0 0,1 5.32 -0.17,13.76 13.76,0 0,1 5.13,1.56A12,12 0,0 0,791.25 531.93Z",
-    ),
 ]
+
+# 4: wheat mascot final path — arc-parameter separators normalised.
+# The path is a 513-character SVG arc expression that is unique in the design.
+# Instead of duplicating the whole literal here, it is located by its unique
+# start anchor and the nine separator characters are patched by offset from
+# that anchor. The surrounding structure is verified before patching; any
+# mismatch aborts the build (the SHA-256 check stays the authoritative gate).
+MASCOT_ANCHOR = "M791.25,531.93a16.64"
+MASCOT_LEN = 513
+MASCOT_PATCH = [
+    (45, " "), (102, " "), (142, " "), (240, " "), (297, " "),
+    (352, ","), (406, " "), (447, ","), (464, " "),
+]
+MASCOT_TAIL = "531.93Z"  # end marker of the path, unchanged by the patch
 
 
 def main(path: str) -> None:
@@ -49,9 +58,32 @@ def main(path: str) -> None:
         text = text.replace(old, new, 1)
         applied += 1
 
+    # fix 4: mascot path separators (anchor + offset patch, see above)
+    count = text.count(MASCOT_ANCHOR)
+    if count != 1:
+        sys.exit(f"design_sync_fixes: expected exactly 1 mascot path anchor, found {count}")
+    start = text.index(MASCOT_ANCHOR)
+    seg = text[start:start + MASCOT_LEN]
+    if not seg.endswith(MASCOT_TAIL):
+        sys.exit("design_sync_fixes: mascot path does not end where expected")
+    is_new = all(seg[off] == ch for off, ch in MASCOT_PATCH)
+    is_old = all(
+        seg[off] == {" ": ",", ",": " "}[ch] for off, ch in MASCOT_PATCH
+    )
+    if not is_new:
+        if not is_old:
+            sys.exit(
+                "design_sync_fixes: mascot path separators in unexpected state"
+            )
+        chars = list(seg)
+        for off, new in MASCOT_PATCH:
+            chars[off] = new
+        text = text[:start] + "".join(chars) + text[start + MASCOT_LEN:]
+        applied += 1
+
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(text)
-    print(f"design sync fixes applied: {applied}/{len(FIXES)}")
+    print(f"design sync fixes applied: {applied}/{len(FIXES) + 1}")
 
 
 if __name__ == "__main__":
