@@ -18,8 +18,14 @@ import androidx.webkit.WebViewAssetLoader
  * URL loading rules:
  *  - the app itself (appassets origin, about:, blob:, data:) stays inside the WebView;
  *  - anything else (should never happen from the design) is handed to the system browser.
+ *
+ * [onPageReady] fires on every finished page load so the shell can inject its
+ * runtime compatibility script (speech, notifications, intro-once).
  */
-class PageClient(private val assetLoader: WebViewAssetLoader) : WebViewClient() {
+class PageClient(
+    private val assetLoader: WebViewAssetLoader,
+    private val onPageReady: () -> Unit
+) : WebViewClient() {
 
     override fun shouldInterceptRequest(
         view: WebView,
@@ -42,6 +48,11 @@ class PageClient(private val assetLoader: WebViewAssetLoader) : WebViewClient() 
         } catch (e: Exception) {
             true // never let the shell navigate away from the design
         }
+    }
+
+    override fun onPageFinished(view: WebView, url: String?) {
+        super.onPageFinished(view, url)
+        if (url != null) onPageReady()
     }
 
     override fun onReceivedError(

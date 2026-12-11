@@ -3,11 +3,13 @@
     <!--
       Dark shell that blends with the design's own splash (#0A090F) so the
       system launch splash transitions seamlessly into the in-app animated logo.
+      System bars are transparent: the app draws edge-to-edge and the design
+      handles safe areas itself via viewport-fit=cover + env(safe-area-inset-*).
     -->
     <style name="Theme.SearchKeep" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/app_bg</item>
-        <item name="android:statusBarColor">@color/app_bg</item>
-        <item name="android:navigationBarColor">@color/app_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="colorPrimary">@color/brand_blue</item>
