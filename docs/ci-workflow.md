@@ -5,13 +5,20 @@ publishes it to GitHub Releases.
 
 **Why this document exists:** the automation used to push the repo files does
 not have GitHub's `workflows` permission, so `.github/workflows/*` files must
-be added once, by hand. Everything else is already in the repo.
+be edited by hand. Everything else is already in the repo.
 
-## Activate it (one time, ~1 minute)
+## Status
 
-1. Open the repo on GitHub → **Add file → Create new file**.
-2. Name it exactly `.github/workflows/release-apk.yml`
-   (typing `/` creates the folders).
+- 2026-12-12: first run failed at `Set up Android SDK`
+  (`android-actions/setup-android@v3` died before any build logging). The fix
+  below replaces that third-party action with a manual cmdline-tools install
+  from Google's stable URL. **Apply the current YAML below, then commit with a
+  `release:` message.**
+
+## Apply / update the workflow (one time, ~1 minute)
+
+1. Open `.github/workflows/release-apk.yml` in the repo on GitHub.
+2. Click the **pencil** (Edit) icon, select all, delete.
 3. Paste the YAML from the section below.
 4. Set the commit message to `release: v1.1.0` and commit directly to `main`.
 
@@ -57,10 +64,25 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          set -e
+          SDK="$HOME/android-sdk"
+          mkdir -p "$SDK/cmdline-tools"
+          curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline-tools.zip
+          unzip -q /tmp/cmdline-tools.zip -d "$SDK/cmdline-tools"
+          mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK" >> "$GITHUB_ENV"
+          echo "$SDK/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" --version
 
       - name: Install SDK components
-        run: yes | sdkmanager --licenses >/dev/null 2>&1; sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
+        run: |
+          set -e
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" >/dev/null
+          test -d "$ANDROID_HOME/platforms/android-34" && echo "platform android-34 OK"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner" && echo "build-tools 34.0.0 OK"
 
       - name: Decode signing keystore
         run: |
