@@ -8,6 +8,39 @@ original HTML — nothing in it was changed, so the app looks and behaves exactl
 the design: same splash animation, same liquid-glass navigation, same themes,
 same notes/labels/reminders/trash, same mascot.
 
+## Screenshots
+
+Real screenshots of the app — recorded from the exact design build shipped inside
+the APK at phone dimensions, with the same runtime script the Kotlin shell injects:
+
+<table>
+  <tr>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/01-intro.png" width="190" alt="Intro slides"><br><sub>Intro — first launch only</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/04-editor-paste.png" width="190" alt="Editor with pasted text"><br><sub>Pasted text lays out on the note background</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/06a-list-editor.png" width="190" alt="Checklist editor"><br><sub>List note with a checklist</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/07-home-grid.png" width="190" alt="Home grid"><br><sub>Home — masonry note grid</sub></td>
+  </tr>
+  <tr>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/08-search.png" width="190" alt="Search sheet"><br><sub>Instant search</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/11-reminder-picker.png" width="190" alt="Reminder picker"><br><sub>Reminder picker</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/13-dictionary.png" width="190" alt="Dictionary drawer"><br><sub>Dictionary with pronunciation</sub></td>
+    <td><img src="https://searchkeep-demo-72d2.zai-ai.site/media/14-settings.png" width="190" alt="Settings"><br><sub>Settings &amp; themes</sub></td>
+  </tr>
+</table>
+
+## Demo video
+
+A 2-minute walkthrough of the whole app — creating a note by typing, then **pasting
+a long paragraph** (the editor grows so the pasted text lays out on the note
+background), the colour palette, a checklist note, search, labels, reminders with
+the drum picker, the dictionary drawer, settings, profile, and long-press select →
+delete → trash:
+
+<img src="https://searchkeep-demo-72d2.zai-ai.site/demo/searchkeep-demo.gif" width="280" alt="SearchKeep app demo (animated)">
+
+▶ **Watch the full video:** [searchkeep-demo-72d2.zai-ai.site](https://searchkeep-demo-72d2.zai-ai.site)
+· [download the MP4](https://searchkeep-demo-72d2.zai-ai.site/demo/searchkeep-demo.mp4) (2.4 MB)
+
 ## Install
 
 Grab the latest APK from [**Releases**](../../releases) — open it on your phone and
