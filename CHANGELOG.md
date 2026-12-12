@@ -2,6 +2,8 @@
 
 ## v1.1.0
 
+Released 2026-12-12.
+
 - Splash intro is now shown only on the first launch — returning users see the
   centered logo splash (SEARCH KEEP wordmark), then go straight into the app.
 - Dictionary "Pronounce" and editor "Read aloud" now speak through native
