@@ -1,8 +1,12 @@
 # Changelog
 
-## v1.1.0
+## v1.1.1
 
-Released 2026-12-12.
+- Fixed pasted text clipping in the note editor: the note area now grows to fit
+  the content (Keep-style), so long pasted text lays out over the note
+  background instead of hiding behind the floating format bar. Design unchanged.
+
+## v1.1.0
 
 - Splash intro is now shown only on the first launch — returning users see the
   centered logo splash (SEARCH KEEP wordmark), then go straight into the app.

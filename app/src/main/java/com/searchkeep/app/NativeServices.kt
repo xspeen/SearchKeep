@@ -311,6 +311,45 @@ object ShellScript {
     }
   } catch (e) {}
 
+  /* ---- Note textarea auto-grow ----
+     The design's note editor textarea is a fixed-height box (min-height 140px).
+     Long pasted text gets clipped inside it and ends up hidden behind the
+     floating format strip instead of laying out over the note background.
+     This grows the textarea to fit its content (Keep-style) so pasted text
+     always lays out on the background. The design itself is not modified. */
+  try {
+    var skTa = document.getElementById('editorNoteTextarea');
+    if (skTa) {
+      var skGrow = function () {
+        try {
+          if (skTa.style.display === 'none' || skTa.offsetParent === null) return;
+          skTa.style.height = 'auto';
+          var h = skTa.scrollHeight;
+          skTa.style.height = h > 0 ? (h + 2) + 'px' : '';
+        } catch (e) {}
+      };
+      skTa.addEventListener('input', skGrow);
+      skTa.addEventListener('paste', function () { setTimeout(skGrow, 20); });
+      window.addEventListener('resize', function () { setTimeout(skGrow, 60); });
+      /* the editor body is a flex column; without this the grown textarea is
+         squeezed back to the visible height and the text clips again */
+      skTa.style.flexShrink = '0';
+      var skHook = function (name) {
+        var fn = window[name];
+        if (typeof fn === 'function') {
+          window[name] = function () {
+            var r = fn.apply(this, arguments);
+            setTimeout(skGrow, 80);
+            return r;
+          };
+        }
+      };
+      skHook('openFullEditor');
+      skHook('openExistingNoteInEditor');
+      skGrow();
+    }
+  } catch (e) {}
+
   /* ---- Safe-area probe: env() support check for older WebViews ---- */
   function skProbeSafeArea(pass) {
     try {
