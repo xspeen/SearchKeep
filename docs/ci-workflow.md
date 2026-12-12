@@ -1,12 +1,34 @@
 # CI Workflow for Search Keep
 
-This is the GitHub Actions workflow that automatically builds the APK and publishes it to GitHub Releases.
+This is the GitHub Actions workflow that automatically builds the signed APK and
+publishes it to GitHub Releases.
 
-**To activate it:** go to the repo on GitHub → **Add file → Create new file** →
-name it `.github/workflows/release-apk.yml` (exactly that path) → paste the
-content from `docs/release-apk.yml` below → commit. Then push any commit whose
-message starts with `release:` (or run the workflow from the Actions tab) and
-CI will build the APK and attach it to a release tagged from `VERSION`.
+**Why this document exists:** the automation used to push the repo files does
+not have GitHub's `workflows` permission, so `.github/workflows/*` files must
+be added once, by hand. Everything else is already in the repo.
+
+## Activate it (one time, ~1 minute)
+
+1. Open the repo on GitHub → **Add file → Create new file**.
+2. Name it exactly `.github/workflows/release-apk.yml`
+   (typing `/` creates the folders).
+3. Paste the YAML from the section below.
+4. Set the commit message to `release: v1.1.0` and commit directly to `main`.
+
+That's it — the commit message starting with `release:` makes CI build the
+signed APK and attach it to the `v1.1.0` GitHub Release automatically
+(about 5–10 minutes). Watch the **Actions** tab, then grab the APK from
+**Releases**.
+
+If you commit the file with any other message, the workflow still builds (no
+release). To publish afterwards either:
+
+- run the workflow from the **Actions** tab (**Run workflow** button), or
+- push any commit whose message starts with `release:` (e.g. `release: v1.1.0`).
+
+Every build verifies that the bundled design HTML is byte-identical to the
+original (SHA-256 manifest in `design/SHA256SUMS`) and that the APK is signed
+with the project keystore (`keystore/searchkeep.jks.b64`).
 
 ---
 
