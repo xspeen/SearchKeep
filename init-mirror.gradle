@@ -1,0 +1,22 @@
+// Route artifact downloads through the Aliyun maven mirrors FIRST (Maven
+// Central rate-limits Gradle's parallel requests with 429s from this
+// environment). Only settings-level repositories are touched, so the
+// FAIL_ON_PROJECT_REPOS mode stays satisfied. Original repos are kept as
+// fallback after the mirrors.
+def prependMirrors = { handler, boolean withPortal ->
+    handler.clear()
+    handler.maven { url 'https://maven.aliyun.com/repository/public' }
+    handler.maven { url 'https://maven.aliyun.com/repository/google' }
+    if (withPortal) {
+        handler.maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+    }
+    handler.google()
+    handler.mavenCentral()
+    if (withPortal) {
+        handler.gradlePluginPortal()
+    }
+}
+settingsEvaluated { settings ->
+    prependMirrors(settings.pluginManagement.repositories, true)
+    prependMirrors(settings.dependencyResolutionManagement.repositories, false)
+}

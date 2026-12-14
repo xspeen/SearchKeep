@@ -3,4 +3,7 @@ d742168b6ceb923a3fa740de11504492dd24529ab6cac604fe2b9e20d2c0c0fa  design/part-ab
 673f48bbacb11fa3a74b3d4f73e5b4f7deae0727ab11acc3cad8c1f20a024fd3  design/part-ac
 b15b5da29292b8486a4b210e4810fd59f6b13e5a7671266eb33ead04d4586e8d  design/part-ad
 f1fead3d04d15d753c729d9c8838a8bcac6077114a5d5f289cd33d2d430f75cc  design/part-ae
-c3d0c5f0cad0100fca9d882dbf8a19e6670b8a7a60ad2032080afdb9a061abe3  app/src/main/assets/index.html
+# v1.1.2 revision: assembled index.html now includes the user-requested
+# splash-logo resize (see scripts/design_sync_fixes.py fixes 5-7); the five
+# design/ parts below remain the untouched original snapshot.
+404dd86947df78fb5761995703b2e097005a6f342bd60c87534e351c178bb871  app/src/main/assets/index.html

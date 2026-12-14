@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.2
+
+- Smaller launcher icon: the logo now sits inside the adaptive-icon safe zone
+  with comfortable margin instead of filling the whole visible circle (~91% ->
+  ~70%). Legacy (Android 7-8) launcher tiles adjusted to match.
+- Smaller splash screen logo: 124px/70px -> 96px/54px, per user request. This
+  is the only design change in this release (applied via the documented design
+  sync pipeline, design/SHA256SUMS updated accordingly); the original design
+  snapshot parts stay untouched.
+
 ## v1.1.1
 
 - Fixed pasted text clipping in the note editor: the note area now grows to fit

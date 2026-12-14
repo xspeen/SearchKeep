@@ -25,6 +25,21 @@ FIXES = [
         "classList.remove('open');showSlowMoTopToast('Deleted','red');",
         "classList.remove('open');renderWorkspace();showSlowMoTopToast('Deleted','red');",
     ),
+    # 5-7 (user request, v1.1.2): splash screen logo drawn smaller
+    # (124px wrap / 70px svg -> 96px wrap / 54px svg). Everything else in the
+    # design is untouched; the design parts themselves stay byte-identical.
+    (
+        ".icon-wrap{position:relative;width:124px;height:124px;",
+        ".icon-wrap{position:relative;width:96px;height:96px;",
+    ),
+    (
+        ".note-svg{position:relative;width:70px;height:70px;",
+        ".note-svg{position:relative;width:54px;height:54px;",
+    ),
+    (
+        ".note-svg svg{width:70px;height:70px;overflow:visible}",
+        ".note-svg svg{width:54px;height:54px;overflow:visible}",
+    ),
 ]
 
 # 4: wheat mascot final path — arc-parameter separators normalised.
@@ -53,7 +68,7 @@ def main(path: str) -> None:
         count = text.count(old)
         if count != 1:
             sys.exit(
-                f"design_sync_fixes: expected exactly 1 match for {old[:48]!r}, found {count}"
+                f"design sync fixes: expected exactly 1 match for {old[:48]!r}, found {count}"
             )
         text = text.replace(old, new, 1)
         applied += 1
@@ -61,11 +76,11 @@ def main(path: str) -> None:
     # fix 4: mascot path separators (anchor + offset patch, see above)
     count = text.count(MASCOT_ANCHOR)
     if count != 1:
-        sys.exit(f"design_sync_fixes: expected exactly 1 mascot path anchor, found {count}")
+        sys.exit(f"design sync fixes: expected exactly 1 mascot path anchor, found {count}")
     start = text.index(MASCOT_ANCHOR)
     seg = text[start:start + MASCOT_LEN]
     if not seg.endswith(MASCOT_TAIL):
-        sys.exit("design_sync_fixes: mascot path does not end where expected")
+        sys.exit("design sync fixes: mascot path does not end where expected")
     is_new = all(seg[off] == ch for off, ch in MASCOT_PATCH)
     is_old = all(
         seg[off] == {" ": ",", ",": " "}[ch] for off, ch in MASCOT_PATCH
@@ -73,7 +88,7 @@ def main(path: str) -> None:
     if not is_new:
         if not is_old:
             sys.exit(
-                "design_sync_fixes: mascot path separators in unexpected state"
+                "design sync fixes: mascot path separators in unexpected state"
             )
         chars = list(seg)
         for off, new in MASCOT_PATCH:
