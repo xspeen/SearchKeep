@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.2.0 — Dynamic Island
+
+- New **Dynamic Island** overlay: a liquid-glass island pill that floats over
+  whatever the user is doing and adapts to **their phone model** — it reads the
+  device's real camera cutout / punch-hole position and centers itself on it
+  (status-bar middle when the device has none), with per-device alignment
+  (auto/center/left/right) and a height nudge.
+- Because no two phones behave the same, the island is strictly
+  permission-gated by the user: **Display over other apps** (overlay) is
+  required for the island to appear at all, and **Notification access** is
+  required to sense the device's media sessions and alerts.
+- **Sensing:** live music with animated responsive waves + play/pause/skip
+  controls, volume pop-up segments on volume change, battery level with
+  charging bolt, and recent alerts surfaced from the device.
+- **Quick note:** tap the pill to expand the glass drawer (springy
+  Material-3-expressive drawer that drops down like an iOS Dynamic Island
+  drawer) and save a note instantly — without opening the app. Notes land in
+  the app's own storage on the next open ("1 note from Dynamic Island").
+- **Gestures:** swipe the island away and it disappears until the next device
+  event brings it back; swipe down to expand, swipe up to collapse; the
+  overlay window itself resizes on expand so nothing under it is blocked.
+- Clean customization inside the island: module toggles (music, volume,
+  alerts, battery), position, height nudge, open-app shortcut, and turn-off.
+  Restarted automatically after a device reboot while enabled.
+- Design untouched: the island is a new asset (`assets/island.html`); the
+  original design parts remain byte-identical and the SHA-256 gate is
+  unchanged. The quick-note import is injected at runtime by the shell script.
+
+
 ## v1.1.2
 
 - Smaller launcher icon: the logo now sits inside the adaptive-icon safe zone
@@ -9,6 +38,7 @@
   is the only design change in this release (applied via the documented design
   sync pipeline, design/SHA256SUMS updated accordingly); the original design
   snapshot parts stay untouched.
+
 
 ## v1.1.1
 
