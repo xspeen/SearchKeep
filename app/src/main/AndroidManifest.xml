@@ -11,6 +11,14 @@
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
 
+    <!-- Dynamic Island overlay: required to draw the island over other apps.
+         The user must grant this per device ("Display over other apps") because
+         every phone model has a different camera cutout / notch layout. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:allowBackup="true"
         android:hardwareAccelerated="true"
@@ -31,6 +39,37 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Dynamic Island overlay window service -->
+        <service
+            android:name=".IslandOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="dynamic-island-overlay-widget" />
+        </service>
+
+        <!-- Senses media sessions (music) and notifications (alerts) from the
+             user's device. Requires the user to grant Notification access. -->
+        <service
+            android:name=".IslandMediaListener"
+            android:exported="true"
+            android:label="SearchKeep Island — Music &amp; Alerts"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Restarts the island after a device reboot -->
+        <receiver
+            android:name=".IslandBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

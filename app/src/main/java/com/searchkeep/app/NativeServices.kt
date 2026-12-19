@@ -214,6 +214,13 @@ class PlatformBridge(
     fun safeAreaProbe(envTop: Int, envBottom: Int, pass: Int) {
         activity.onSafeAreaProbe(envTop, envBottom, pass)
     }
+
+    /** Drains quick notes saved from the Dynamic Island overlay, if any. */
+    @JavascriptInterface
+    fun takeQuickNotes(): String {
+        val notes = QuickNoteStore.drain(activity)
+        return org.json.JSONArray(notes).toString()
+    }
 }
 
 /**
@@ -349,6 +356,46 @@ object ShellScript {
       skGrow();
     }
   } catch (e) {}
+
+  /* ---- Dynamic Island quick notes ----
+     Notes saved from the island overlay are stored natively (the overlay
+     WebView cannot reach this page's localStorage). Import them into the
+     design's own note storage on load and whenever the app comes back to
+     the front, then re-render. The design itself is not modified. */
+  function skImportQuickNotes() {
+    try {
+      if (!window.SKNative || !SKNative.takeQuickNotes) return;
+      var raw = SKNative.takeQuickNotes();
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr) || !arr.length) return;
+      if (typeof notesData === 'undefined' || typeof persistNotes !== 'function') return;
+      arr.forEach(function (txt) {
+        var body = String(txt == null ? '' : txt);
+        var nl = body.indexOf('\n');
+        var title = nl > 0 ? body.slice(0, nl).trim() : '';
+        var text = nl > 0 ? body.slice(nl + 1).trim() : body;
+        notesData.unshift({
+          id: Date.now() + Math.floor(Math.random() * 999),
+          title: title,
+          body: text,
+          trashed: false,
+          pinned: false,
+          editedAt: 'just now'
+        });
+      });
+      persistNotes();
+      if (typeof activeWorkspaceTab !== 'undefined') { try { activeWorkspaceTab = 'home'; } catch (e) {} }
+      if (typeof renderWorkspace === 'function') { try { renderWorkspace(); } catch (e) {} }
+      if (typeof showSlowMoTopToast === 'function') {
+        try { showSlowMoTopToast(arr.length + (arr.length > 1 ? ' notes' : ' note') + ' from Dynamic Island', 'blue'); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  setTimeout(skImportQuickNotes, 250);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { setTimeout(skImportQuickNotes, 150); }
+  });
 
   /* ---- Safe-area probe: env() support check for older WebViews ---- */
   function skProbeSafeArea(pass) {

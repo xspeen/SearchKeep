@@ -1,8 +1,11 @@
 package com.searchkeep.app
 
 import android.graphics.Color
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.view.ViewGroup
 import android.webkit.WebBackForwardList
 import android.webkit.WebSettings
@@ -10,7 +13,9 @@ import android.webkit.WebView
 import android.widget.FrameLayout
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
@@ -63,6 +68,21 @@ class MainActivity : AppCompatActivity() {
     private val notifPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             notifier.onPermissionResult(granted)
+        }
+
+    /* ---- Dynamic Island permission flow ----
+       The island is an overlay on an unknown phone model: it needs
+       SYSTEM_ALERT_WINDOW (display over other apps) to appear, and
+       notification access to sense the user's music and alerts. */
+    private val overlayPermLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
+            afterOverlayPermissionAttempt()
+        }
+
+    private val notifAccessLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { _ ->
+            maybeStartIslandService()
+            IslandOverlayService.instance?.onNotifAccessChanged()
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -124,6 +144,94 @@ class MainActivity : AppCompatActivity() {
         // Back gesture/press: follow in-app history if any exists, otherwise exit.
         onBackPressedDispatcher.addCallback(this) {
             if (webView.canGoBack()) webView.goBack() else finish()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handleIslandOnResume()
+    }
+
+    /** Starts the Dynamic Island overlay if enabled + permitted, else offers it once. */
+    private fun handleIslandOnResume() {
+        if (IslandPrefs.enabled(this)) {
+            maybeStartIslandService()
+            return
+        }
+        if (IslandPrefs.askedPrompt(this)) return
+        IslandPrefs.setAskedPrompt(this)
+        showIslandIntroDialog()
+    }
+
+    private fun showIslandIntroDialog() {
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Dynamic Island")
+            .setMessage(
+                "SearchKeep can now show a Dynamic Island on your phone:\n\n" +
+                    "\u2022  Adapts to your device\u2019s camera cutout position\n" +
+                    "\u2022  Music waves, volume, battery and alert sensing\n" +
+                    "\u2022  Save a note instantly without opening the app\n" +
+                    "\u2022  Swipe to hide, tap to expand the glass drawer\n\n" +
+                    "Android requires your permission for this: display over other " +
+                    "apps, and notification access for music & alerts."
+            )
+            .setPositiveButton("Enable") { _, _ -> requestIslandOverlayPermission() }
+            .setNegativeButton("Not now", null)
+            .create()
+        dialog.window?.let { w ->
+            // keep the WebView intact behind the dialog
+            runCatching {
+                w.setBackgroundDrawableResource(android.R.color.transparent)
+            }
+        }
+        dialog.show()
+    }
+
+    private fun requestIslandOverlayPermission() {
+        if (Settings.canDrawOverlays(this)) {
+            afterOverlayPermissionAttempt()
+            return
+        }
+        runCatching {
+            overlayPermLauncher.launch(
+                Intent(
+                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:$packageName")
+                )
+            )
+        }
+    }
+
+    private fun afterOverlayPermissionAttempt() {
+        if (!Settings.canDrawOverlays(this)) return
+        IslandPrefs.setEnabled(this, true)
+        maybeStartIslandService()
+        if (!IslandPrefs.notifAccessGranted(this)) showIslandNotifAccessDialog()
+    }
+
+    private fun showIslandNotifAccessDialog() {
+        AlertDialog.Builder(this)
+            .setTitle("Music & alerts sensing")
+            .setMessage(
+                "To sense music, volume changes and alerts from your device, " +
+                    "turn on Notification access for SearchKeep in the next screen."
+            )
+            .setPositiveButton("Open settings") { _, _ ->
+                runCatching {
+                    notifAccessLauncher.launch(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                }
+            }
+            .setNegativeButton("Later", null)
+            .show()
+    }
+
+    fun maybeStartIslandService() {
+        if (!IslandPrefs.enabled(this)) return
+        if (!Settings.canDrawOverlays(this)) return
+        runCatching {
+            ContextCompat.startForegroundService(
+                this, Intent(this, IslandOverlayService::class.java)
+            )
         }
     }
 
