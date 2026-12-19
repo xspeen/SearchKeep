@@ -69,6 +69,35 @@ The Kotlin shell is deliberately thin and faithful:
 | Full-viewport layout (`viewport-fit=cover`, `env(safe-area-inset-*)`) | Edge-to-edge window + `LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES`; on WebViews too old to resolve `env()` the shell letterboxes with the design background instead |
 | Intro shown once | Returning launches go straight from the splash logo into the app (runtime flag, no design change) |
 
+## Dynamic Island (v1.2.0)
+
+A liquid-glass island that floats over whatever you're doing and adapts to
+**your phone model** — it reads the device's real camera cutout / punch-hole
+position and centers itself on it (status-bar middle when the device has none).
+
+Every phone behaves differently, so the island is **permission-gated by you**:
+
+- **Display over other apps** — required for the island to appear at all
+- **Notification access** — required to sense your device's music and alerts
+
+What it does once granted:
+
+- **Music** — animated responsive waves, track info, play/pause/skip for any
+  player on the device
+- **Volume** — pop-up segments whenever the volume changes; live slider in
+  the drawer
+- **Battery & alerts** — level + charging bolt; recent alerts from the device
+- **Quick note** — tap the pill: the glass drawer drops down, jot a note,
+  save it *without opening the app* — it lands in Search Keep on next open
+- **Gestures** — swipe the island away (it comes back on the next device
+  event), swipe down to expand, swipe up to collapse
+- **Customization** — module toggles, position (auto/center/left/right),
+  height nudge, all inside the island drawer
+
+The island is a new asset (`assets/island.html`); the original design parts
+stay byte-identical behind the SHA-256 gate.
+
+
 ## Build it yourself
 
 ```bash
